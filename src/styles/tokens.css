@@ -1,0 +1,73 @@
+/* SevenLinks: "The floor at 3 a.m." (.impeccable/surfaces/index-html.md)
+   Night navy drenches the page; it is lit only by what lights a floor at night: lamp amber for board
+   labels and the clock, screen white for copy, the logo's blue for the one action, resolved green
+   inside the product UI. One family, Anek, from Ek Type in Mumbai: its Latin carries the page, its
+   condensed width carries the board numerals, its Devanagari carries the Hindi. */
+
+@font-face {
+  font-family: "Anek Latin";
+  src: url("/fonts/anek-latin.woff2") format("woff2");
+  font-weight: 100 800; font-stretch: 75% 125%; font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Anek Latin";
+  src: url("/fonts/anek-latin-ext.woff2") format("woff2");
+  font-weight: 100 800; font-stretch: 75% 125%; font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Anek Devanagari";
+  src: url("/fonts/anek-devanagari.woff2") format("woff2");
+  font-weight: 100 800; font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+25CC, U+A830-A839, U+A8E0-A8FF;
+}
+
+:root {
+  --night: #0c1222;
+  --night-deep: #080c17;
+  --panel: #111a2d;
+  --panel-2: #172138;
+  --panel-3: #1e2a45;
+  --line: #222e4a;
+  --line-soft: #1a2440;
+  --text: #e9edf5;
+  --text-2: #b1bacb;
+  --text-3: #8b96ad;
+  --on-photo: #dde3ee;
+  --lamp: #f2b544;
+  --blue: #0060f5;
+  --blue-hi: #004fd6;   /* hover darkens: white text stays above 4.5:1 */
+  --green: #4fd68a;
+
+  --font: "Anek Latin", "Anek Devanagari", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-display: clamp(3rem, 1.7rem + 5vw, 6rem);         /* 48–96 */
+  --fs-h2: clamp(2.125rem, 1.45rem + 2.5vw, 3.5rem);     /* 34–56 */
+  --fs-h3: clamp(1.25rem, 1.12rem + 0.45vw, 1.5rem);     /* 20–24 */
+  --fs-lead: clamp(1.125rem, 1.04rem + 0.35vw, 1.3125rem); /* 18–21 */
+  --fs-body: 1.0625rem;                                  /* 17 */
+  --fs-small: 0.875rem;                                  /* 14 */
+  --fs-board: clamp(1.875rem, 1.4rem + 1.9vw, 2.875rem); /* 30–46 */
+  --fs-board-big: clamp(3.5rem, 2.2rem + 4.6vw, 6rem);   /* 56–96 */
+
+  --max: 1240px;
+  --pad: clamp(20px, 4vw, 56px);
+  --inset: clamp(8px, 1vw, 14px);
+  --gap: 24px;
+  --section: clamp(96px, 10vw, 144px);
+  --bar: 72px;
+
+  --r-stage: 16px;
+  --r-panel: 14px;
+  --r-ui: 10px;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --t-press: 160ms;
+  --t-hover: 180ms;
+}
+
+@media (max-width: 639px) {
+  :root { --bar: 60px; }
+}

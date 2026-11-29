@@ -1,0 +1,249 @@
+{
+ "title": "Choose the visual world for SevenLinks",
+ "question": "The roll dealt The coaching sheet. Keep it, take an alternate, or re-roll for a new hand.",
+ "options": [
+  {
+   "id": "assigned",
+   "kind": "assigned",
+   "kicker": "THE ROLL",
+   "label": "The coaching sheet",
+   "lineage": "contact-center QA scorecards and coaching sessions",
+   "thesis": "The page is the review a team lead fills in: every claim ticked, scored and signed in ballpoint.",
+   "palette": [
+    "#F3F4F1",
+    "#14161C",
+    "#2350E6",
+    "#C8392E",
+    "#A9C5EA"
+   ],
+   "materials": [
+    "printed evaluation form",
+    "ballpoint ticks",
+    "rubber stamp",
+    "clipped photo"
+   ],
+   "viewport": "The top of a review sheet: headline as the sheet's title, form fields filled in by hand, the agent's photo clipped on, the proposal request as the sign-off.",
+   "risk": "Rows of boxes can turn bureaucratic; it stays premium only with big type and strict restraint.",
+   "raised": [
+    {
+     "from": "challenger-teletext",
+     "raise": "One rigid cell grid governs every box, photo and line; nothing sits off it."
+    },
+    {
+     "from": "challenger-depot",
+     "raise": "Three inks only (print black, ballpoint blue, stamp red); changes step into place, never glide."
+    },
+    {
+     "from": "challenger-racing",
+     "raise": "The four outcome figures are worn huge, like numbers painted on a hull."
+    },
+    {
+     "from": "challenger-quilt",
+     "raise": "Every figure and claim is seamed to its source line."
+    },
+    {
+     "from": "challenger-papercut",
+     "raise": "Depth only from sheets overlapping; no shadows, no gradients."
+    }
+   ],
+   "html": ".impeccable/sketches/assigned.html"
+  },
+  {
+   "id": "model-pick",
+   "kind": "pick",
+   "kicker": "IMPECCABLE’S PICK",
+   "label": "The floor at 3 a.m.",
+   "lineage": "night-shift contact-center floors and their live wallboards",
+   "thesis": "A calm night shift on film with the live board above it: someone is always on, and it is measured.",
+   "palette": [
+    "#0C1222",
+    "#E9ECF2",
+    "#0060F5",
+    "#F2B544"
+   ],
+   "materials": [
+    "night footage",
+    "wallboard numerals",
+    "desk-lamp light"
+   ],
+   "viewport": "Full-bleed film of the night shift in an inset stage, headline lower left, a wallboard strip of live numbers across the top.",
+   "risk": "Familiar: cinematic film plus big numbers is where many CX sites land, and it sits close to voiceindia.ai.",
+   "html": ".impeccable/sketches/pick.html"
+  },
+  {
+   "id": "challenger-busytown",
+   "kind": "challenger",
+   "catalogId": "graphic-worlds-publishing-busytown-cross-section",
+   "verdict": "competitive",
+   "label": "The floor, cut open",
+   "lineage": "busytown cross-section picture books",
+   "thesis": "The whole SevenLinks floor drawn with its walls off: every desk, screen and shift labelled, everyone mid-task.",
+   "palette": [
+    "#FBFAF6",
+    "#C8412D",
+    "#F2C230",
+    "#4C9A52",
+    "#6B4A2E"
+   ],
+   "materials": [
+    "gouache flats",
+    "printed labels",
+    "cutaway walls"
+   ],
+   "viewport": "One continuous drawn cross-section of the floor; hovering a desk names it (agent, copilot, team lead, QA, night shift).",
+   "case": "Fuses cleanly for clarity, the whole operation in one scene; loses on audience, since a picture-book tone undercuts a B2B decision.",
+   "risk": "Needs illustration drawn at production quality in code; anything less reads as clip art.",
+   "hero": "https://impeccable.style/worlds/cards/graphic-worlds-publishing-busytown-cross-section-hero.webp",
+   "board": "https://impeccable.style/worlds/cards/graphic-worlds-publishing-busytown-cross-section.webp",
+   "html": ".impeccable/sketches/busytown.html"
+  },
+  {
+   "id": "challenger-teletext",
+   "kind": "challenger",
+   "catalogId": "broadcast-programming-teletext-service",
+   "verdict": "declined",
+   "label": "Teletext service",
+   "lineage": "broadcast teletext magazines",
+   "thesis": "SevenLinks as numbered broadcast pages on black.",
+   "palette": [
+    "#000000",
+    "#FFFF00",
+    "#00FFFF",
+    "#FFFFFF"
+   ],
+   "materials": [
+    "block mosaic",
+    "bitmap type"
+   ],
+   "viewport": "Page 100 index of services in a 40 by 24 grid.",
+   "case": "Fuses poorly: retro broadcast pages say nothing to CX buyers.",
+   "kept": "One rigid cell grid for everything.",
+   "risk": "Retro novelty.",
+   "hero": "https://impeccable.style/worlds/cards/broadcast-programming-teletext-service-hero.webp"
+  },
+  {
+   "id": "challenger-depot",
+   "kind": "challenger",
+   "catalogId": "operate-c-depot-blind-courses",
+   "verdict": "declined",
+   "label": "Depot destination blind",
+   "lineage": "bus destination blinds",
+   "thesis": "Resolved conversations stepping through a destination window.",
+   "palette": [
+    "#1F4D3A",
+    "#E8B923",
+    "#EDE6D3"
+   ],
+   "materials": [
+    "dyed duck cloth",
+    "backlit weave"
+   ],
+   "viewport": "One fixed window with legends stepping through it.",
+   "case": "Fuses poorly: a status blind shows movement, not a service people buy.",
+   "kept": "Three inks only; changes step, never glide.",
+   "risk": "Reads as a transit theme.",
+   "hero": "https://impeccable.style/worlds/cards/operate-c-depot-blind-courses-hero.webp"
+  },
+  {
+   "id": "challenger-racing",
+   "kind": "challenger",
+   "catalogId": "digital-design-canon-antialiased-racing-league",
+   "verdict": "declined",
+   "label": "Racing league livery",
+   "lineage": "fictional racing team identities",
+   "thesis": "Resolution speed told as a racing team.",
+   "palette": [
+    "#FF6A13",
+    "#D7F20F",
+    "#3A3D42",
+    "#FFFFFF"
+   ],
+   "materials": [
+    "livery decals",
+    "extended caps"
+   ],
+   "viewport": "A liveried hero with oversized numerals racing left to right.",
+   "case": "Fuses poorly: speed and livery fight the calm trust buyers need.",
+   "kept": "Figures worn huge, like hull numbers.",
+   "risk": "Loud and off-tone.",
+   "hero": "https://impeccable.style/worlds/cards/digital-design-canon-antialiased-racing-league-hero.webp"
+  },
+  {
+   "id": "challenger-quilt",
+   "kind": "challenger",
+   "catalogId": "textiles-weave-drape-fashion-memory-quilt-atlas",
+   "verdict": "declined",
+   "label": "Memory quilt",
+   "lineage": "hand-pieced memory quilts",
+   "thesis": "Each resolved conversation as a pieced block.",
+   "palette": [
+    "#6F8FB5",
+    "#1E1B1B",
+    "#C8312B",
+    "#6B4A2E"
+   ],
+   "materials": [
+    "worn cloth",
+    "stitched labels"
+   ],
+   "viewport": "A quilt of conversation blocks, one opened.",
+   "case": "Fuses poorly: textile memory has no tie to support work.",
+   "kept": "Every claim seamed to its source.",
+   "risk": "Sentimental.",
+   "hero": "https://impeccable.style/worlds/cards/textiles-weave-drape-fashion-memory-quilt-atlas-hero.webp"
+  },
+  {
+   "id": "challenger-papercut",
+   "kind": "challenger",
+   "catalogId": "craft-making-lowicz-layered-papercut",
+   "verdict": "declined",
+   "label": "Layered papercut",
+   "lineage": "Łowicz folk papercuts",
+   "thesis": "The service built up as layers of cut colour.",
+   "palette": [
+    "#E2312B",
+    "#1F6F3A",
+    "#F4C430",
+    "#1D3E8C"
+   ],
+   "materials": [
+    "glossy cut paper",
+    "pasted layers"
+   ],
+   "viewport": "A symmetrical roundel of agent and copilot in cut colour.",
+   "case": "Fuses poorly: Polish folk craft has no root in a Mumbai contact center.",
+   "kept": "Depth from overlap, never from shading.",
+   "risk": "Folk costume.",
+   "hero": "https://impeccable.style/worlds/cards/craft-making-lowicz-layered-papercut-hero.webp"
+  }
+ ],
+ "reroll": {
+  "registers": [
+   "safer",
+   "bolder"
+  ]
+ },
+ "buildPath": {
+  "value": "code"
+ },
+ "canon": true,
+ "canonCard": {
+  "kind": "canon",
+  "label": "The category standard",
+  "thesis": "A calm, cinematic service page at full craft: film of an agent, one caption card, tidy sections.",
+  "palette": [
+   "#FFFFFF",
+   "#0B1020",
+   "#0060F5"
+  ],
+  "materials": [
+   "inset film stage",
+   "product photography",
+   "rounded cards"
+  ],
+  "viewport": "An inset rounded stage with film of an agent on a call, headline overlaid, one caption card with the live line.",
+  "risk": "Indistinguishable from the competition by design, and close to voiceindia.ai.",
+  "html": ".impeccable/sketches/canon.html"
+ },
+ "steer": true
+}

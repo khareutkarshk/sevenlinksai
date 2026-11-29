@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+# iStock originals and watermarked comps never go into git
+media-src/
+# taste-skill working files
+.taste-skill/inspect*
+.taste-skill/before
+.taste-skill/after

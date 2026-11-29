@@ -1,0 +1,100 @@
+/* The agent's desk: a working fragment of the product, so it keeps its own interface conventions
+   (panes, 1px dividers, small radii, status colours) under [data-ui]. */
+
+[data-ui].desk { border: 1px solid var(--line); border-radius: var(--r-panel); background: var(--panel); overflow: hidden; font-stretch: 100%; }
+
+[data-ui] .desk__bar { display: flex; align-items: center; gap: 16px; height: 48px; padding-inline: 16px; border-bottom: 1px solid var(--line); font-size: 0.8125rem; color: var(--text-2); }
+[data-ui] .desk__app { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--text); }
+[data-ui] .desk__app img, [data-ui] .copilot__head img { width: 16px; height: 16px; }
+[data-ui] .desk__shift { color: var(--text-3); }
+[data-ui] .desk__tag { margin-left: auto; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 0.8125rem; color: var(--text-3); }
+[data-ui] .desk__agent { display: inline-flex; align-items: center; gap: 8px; margin-left: 12px; }
+[data-ui] .avatar { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font-size: 0.75rem; font-weight: 600; background: var(--panel-3); color: var(--text); }
+[data-ui] .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+[data-ui] .desk__on { color: var(--green); }
+
+[data-ui] .desk__body { display: grid; grid-template-columns: 272px minmax(0, 1fr); min-height: 548px; }
+
+/* the queue: three tickets, the live control */
+[data-ui] .queue { display: flex; flex-direction: column; gap: 4px; padding: 12px; border-right: 1px solid var(--line); }
+[data-ui] .queue__head { padding: 6px 8px 8px; font-size: 0.8125rem; color: var(--text-3); }
+[data-ui] .queue__head:not(:first-child) { margin-top: 14px; }
+[data-ui] .queue__tabs { display: flex; flex-direction: column; gap: 4px; }
+[data-ui] .waiting { display: grid; gap: 2px; }
+[data-ui] .waiting li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 10px; padding: 8px 12px 8px 42px; }
+[data-ui] .waiting__who { font-size: 0.875rem; font-weight: 500; color: var(--text-2); }
+[data-ui] .waiting__time { font-size: 0.8125rem; color: var(--lamp); font-variant-numeric: tabular-nums; }
+[data-ui] .waiting__line { grid-column: 1 / -1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.8125rem; color: var(--text-3); }
+[data-ui] .ticket {
+  display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; column-gap: 10px; row-gap: 2px;
+  padding: 12px; border-radius: var(--r-ui); border: 1px solid transparent; text-align: left;
+  transition: background-color var(--t-hover) ease, border-color var(--t-hover) ease, transform var(--t-press) var(--ease-out);
+}
+[data-ui] .ticket:active { transform: scale(0.985); }
+[data-ui] .ticket[aria-selected="true"] { background: var(--panel-2); border-color: var(--line); }
+@media (hover: hover) and (pointer: fine) { [data-ui] .ticket[aria-selected="false"]:hover { background: rgb(255 255 255 / 0.03); } }
+[data-ui] .ticket__icon { grid-row: 1 / span 3; width: 18px; height: 18px; margin-top: 2px; color: var(--text-2); }
+[data-ui] .ticket__who { font-size: 0.875rem; font-weight: 600; color: var(--text); }
+[data-ui] .ticket__time { font-size: 0.8125rem; color: var(--text-3); font-variant-numeric: tabular-nums; }
+[data-ui] .ticket__line { grid-column: 2 / -1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.8125rem; color: var(--text-2); }
+[data-ui] .ticket__brand { grid-column: 2 / -1; font-size: 0.8125rem; color: var(--text-3); }
+
+/* a conversation: the thread and the copilot pane */
+[data-ui] .conv { display: grid; grid-template-columns: minmax(0, 1fr) 336px; }
+[data-ui] .conv[hidden] { display: none; }
+[data-ui] .thread { display: flex; flex-direction: column; min-width: 0; }
+[data-ui] .thread__head { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 52px; padding-inline: 20px; border-bottom: 1px solid var(--line); font-size: 0.875rem; color: var(--text-2); }
+[data-ui] .thread__head b { font-weight: 600; color: var(--text); }
+[data-ui] .state { font-size: 0.8125rem; }
+[data-ui] .state__open { display: inline-flex; padding: 3px 10px; border-radius: 999px; background: var(--panel-3); color: var(--text-2); }
+[data-ui] .state__done { display: none; align-items: center; gap: 6px; padding: 3px 10px 3px 6px; border-radius: 999px; background: rgb(79 214 138 / 0.12); color: var(--green); }
+[data-ui] .state__done svg { width: 16px; height: 16px; }
+[data-ui] .conv.is-resolved .state__open { display: none; }
+[data-ui] .conv.is-resolved .state__done { display: inline-flex; }
+
+[data-ui] .msgs { flex: 1; display: flex; flex-direction: column; gap: 12px; padding: 24px 20px; }
+[data-ui] .composer { display: flex; align-items: center; gap: 10px; margin: 0 20px 20px; padding: 8px 8px 8px 16px; border: 1px solid var(--line); border-radius: 12px; background: #0e1628; }
+[data-ui] .composer__field { flex: 1; font-size: 0.875rem; color: var(--text-3); }
+[data-ui] .composer__send { padding: 6px 14px; border-radius: 999px; background: var(--panel-3); font-size: 0.8125rem; font-weight: 600; color: var(--text-2); }
+[data-ui] .msg { max-width: 80%; padding: 12px 14px; border-radius: 14px; font-size: 0.9375rem; line-height: 1.45; }
+[data-ui] .msg--in { align-self: flex-start; border-top-left-radius: 4px; background: var(--panel-2); }
+[data-ui] .msg--out { align-self: flex-end; border-top-right-radius: 4px; background: var(--blue); color: #fff; }
+
+[data-ui] .copilot { display: flex; flex-direction: column; gap: 16px; padding: 16px; border-left: 1px solid var(--line); background: #0e1628; }
+[data-ui] .copilot__head { display: flex; align-items: center; gap: 8px; font-size: 0.8125rem; font-weight: 600; }
+[data-ui] .facts { display: grid; gap: 14px; }
+[data-ui] .facts dt { font-size: 0.8125rem; font-weight: 500; color: var(--lamp); }
+[data-ui] .facts dd { margin-top: 3px; font-size: 0.875rem; line-height: 1.45; }
+[data-ui] .tone { display: inline-flex; padding: 2px 10px; border-radius: 999px; background: rgb(242 181 68 / 0.14); color: var(--lamp); font-size: 0.8125rem; font-weight: 500; transition: background-color 300ms ease, color 300ms ease; }
+[data-ui] .tone--calm { background: rgb(79 214 138 / 0.12); color: var(--green); }
+[data-ui] .draft { margin-top: auto; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); }
+[data-ui] .draft__label { font-size: 0.8125rem; color: var(--text-3); }
+[data-ui] .draft__text { margin-top: 6px; font-size: 0.875rem; line-height: 1.45; }
+[data-ui] .draft__use { display: inline-flex; margin-top: 12px; padding: 6px 14px; border-radius: 999px; background: var(--text); color: var(--night); font-size: 0.8125rem; font-weight: 600; transition: transform var(--t-press) var(--ease-out), background-color var(--t-hover) ease; }
+[data-ui] .draft__use.is-pressed { transform: scale(0.94); background: #c9d1e0; }
+
+/* the conversation plays once, then rests with everything shown */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-ui] .conv.is-playing [data-step]:not(.is-shown) { opacity: 0; transform: translateY(6px); }
+  .js [data-ui] .conv [data-step] { transition: opacity 360ms var(--ease-out), transform 420ms var(--ease-out); }
+}
+
+/* tablet and phone: the queue becomes a row, the copilot drops under the thread */
+@media (max-width: 1023px) {
+  [data-ui] .desk__body { grid-template-columns: 1fr; min-height: 0; }
+  [data-ui] .queue { border-right: 0; border-bottom: 1px solid var(--line); }
+  [data-ui] .queue__head, [data-ui] .waiting { display: none; }
+  [data-ui] .queue__tabs { flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+  [data-ui] .queue__tabs::-webkit-scrollbar { display: none; }
+  [data-ui] .ticket { flex: 1 0 230px; }
+  [data-ui] .conv { grid-template-columns: 1fr; }
+  [data-ui] .copilot { border-left: 0; border-top: 1px solid var(--line); }
+  [data-ui] .draft { margin-top: 4px; }
+}
+@media (max-width: 639px) {
+  [data-ui] .desk__shift { display: none; }
+  [data-ui] .ticket { flex-basis: 210px; }
+  [data-ui] .msgs { padding: 18px 14px; }
+  [data-ui] .msg { max-width: 92%; }
+  [data-ui] .thread__head { height: auto; min-height: 52px; padding: 10px 14px; flex-wrap: wrap; }
+}
