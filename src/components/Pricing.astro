@@ -83,12 +83,13 @@
 
 	.plans {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		max-width: 1080px;
 		margin-inline: auto;
 		gap: clamp(14px, 1.4vw, 22px);
 	}
 	.plan {
+		min-width: 0;
 		--fg: var(--ink);
 		--fg-2: var(--ink-2);
 		--line: var(--rule);
@@ -112,12 +113,13 @@
 
 	/* the picture of how it bills */
 	.frag {
-		height: clamp(168px, 11vw, 200px);
+		min-height: clamp(168px, 11vw, 200px);
 		margin-bottom: clamp(20px, 1.8vw, 30px);
 		font-size: clamp(12px, 0.8vw, 14px);
 	}
 	.ui {
-		height: 100%;
+		min-height: inherit;
+		gap: 14px;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
@@ -164,8 +166,9 @@
 
 	.seats {
 		display: flex;
+		flex-wrap: wrap;
 		align-items: flex-start;
-		gap: 1.4em;
+		gap: 0.8em 1.4em;
 	}
 	.seat {
 		margin: 0;
@@ -216,7 +219,7 @@
 	}
 	.ledger li {
 		display: grid;
-		grid-template-columns: 1fr auto 5.6em;
+		grid-template-columns: minmax(0, 1fr) auto 5.6em;
 		align-items: center;
 		gap: 1em;
 		padding: 0.75em 0;
@@ -352,13 +355,26 @@
 	}
 	@media (max-width: 760px) {
 		.plans {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 		}
 		.plan {
 			border-radius: 26px;
 		}
 		.frag {
 			font-size: 13px;
+		}
+	}
+	@media (max-width: 400px) {
+		.ledger li {
+			grid-template-columns: minmax(0, 1fr) 4.8em;
+		}
+		.ledger em {
+			display: none;
+		}
+		.ui__top,
+		.ui__foot {
+			flex-wrap: wrap;
+			gap: 4px 12px;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
