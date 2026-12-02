@@ -7,12 +7,62 @@ interface Props {
 	title?: string;
 	description?: string;
 	tone?: 'paper' | 'ink' | 'azure';
+	noindex?: boolean;
 }
 const {
 	title = 'SevenLinks | A human contact center with AI beside every agent',
 	description = 'SevenLinks pairs trained human agents with an AI copilot. Pay for dedicated seats, or only for the outcomes we deliver. Based in Mumbai.',
 	tone = 'paper',
+	noindex = false,
 } = Astro.props;
+
+const SITE = 'https://sevenlinks.ai';
+// one address for each page: no trailing slash, no query string, always the production host
+const clean = Astro.url.pathname.replace(/\/+$/, '').replace(/\.html$/, '').replace(/\/index$/, '');
+const canonical = SITE + (clean === '' ? '/' : clean);
+const ogImage = `${SITE}/og-image.jpg`;
+
+// structured data: who the company is and what the site is. Only facts the site already states.
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'Organization',
+			'@id': `${SITE}/#organization`,
+			name: 'SevenLinks',
+			alternateName: 'SevenLinks AI',
+			url: `${SITE}/`,
+			logo: { '@type': 'ImageObject', url: `${SITE}/brand/sevenlinks-mark.png`, width: 510, height: 510 },
+			image: ogImage,
+			description: 'A human contact center with AI beside every agent. Dedicated seats at a flat monthly rate, or pay only for the outcomes delivered.',
+			email: 'jaffer@sevenlinks.ai',
+			address: { '@type': 'PostalAddress', addressLocality: 'Mumbai', addressCountry: 'IN' },
+			contactPoint: { '@type': 'ContactPoint', contactType: 'sales', email: 'jaffer@sevenlinks.ai' },
+			areaServed: 'Worldwide',
+			knowsAbout: ['Contact center outsourcing', 'Customer support', 'AI agent assist', 'Outcome-based pricing'],
+		},
+		{
+			'@type': 'WebSite',
+			'@id': `${SITE}/#website`,
+			url: `${SITE}/`,
+			name: 'SevenLinks',
+			description,
+			inLanguage: 'en',
+			publisher: { '@id': `${SITE}/#organization` },
+		},
+		{
+			'@type': 'WebPage',
+			'@id': `${canonical}#webpage`,
+			url: canonical,
+			name: title,
+			description,
+			inLanguage: 'en',
+			isPartOf: { '@id': `${SITE}/#website` },
+			about: { '@id': `${SITE}/#organization` },
+			primaryImageOfPage: { '@type': 'ImageObject', url: ogImage, width: 1200, height: 630 },
+		},
+	],
+};
 ---
 
 <!doctype html>
@@ -20,19 +70,37 @@ const {
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#eef4fc" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
+		<meta name="theme-color" content="#2f55b5" />
+		<link rel="icon" href="/favicon.ico" sizes="48x48" />
+		<link rel="icon" type="image/png" href="/icon-192.png" sizes="192x192" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+		{!noindex && <link rel="canonical" href={canonical} />}
+		<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 		<meta name="generator" content={Astro.generator} />
 		<script is:inline>
 			document.documentElement.classList.add('js');
 		</script>
 		<title>{title}</title>
 		<meta name="description" content={description} />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
+		<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+		<meta name="author" content="SevenLinks" />
+
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="SevenLinks" />
+		<meta property="og:locale" content="en_IN" />
+		<meta property="og:url" content={canonical} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta property="og:image:alt" content="SevenLinks: humans who care, AI that helps" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+
+		<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
 
 		<!-- General Sans, self-hosted and preloaded: it sets the whole page. -->
 		<link rel="preload" href="/fonts/general-sans.woff2" as="font" type="font/woff2" crossorigin />

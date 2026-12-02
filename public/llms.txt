@@ -1,0 +1,35 @@
+# SevenLinks
+
+> SevenLinks is a human contact center with AI beside every agent. Trained human agents handle your customers, and an AI copilot finds the answer and drafts the reply, so agents move faster and customers wait less. You pay either for dedicated seats at a flat monthly rate, or only for the outcomes delivered. Based in Mumbai, India.
+
+## What we do
+
+- Expert human agents who know your brand and your customers, trained on your brand.
+- An AI copilot beside every agent: finds the answer, drafts the reply, and flags tone so supervisors hear about frustration before it escalates.
+- Voice, email, chat and social handled in one queue, with the same SLAs on every channel.
+- Connected to your CRM, helpdesk and knowledge base, so every agent has the full context of each interaction.
+- Reporting on outcomes: CSAT, first-contact resolution and business results, not only call volumes.
+
+## Pricing models
+
+- Fixed seats: agents reserved for your brand at a flat monthly rate; seats scale up or down every quarter.
+- Pay per outcome: billed per resolved ticket, satisfied customer or agreed result; nothing for interactions that are not resolved.
+
+## Reported figures
+
+- 4.8 out of 5 average CSAT score
+- 91% first-contact resolution
+- 2M+ interactions handled
+- 40% faster handle time with AI
+
+## Pages
+
+- [Home](https://sevenlinks.ai/): the offer, how it works, pricing and common questions
+- [About](https://sevenlinks.ai/about): who we are and how we work
+- [Privacy policy](https://sevenlinks.ai/privacy)
+- [Terms of service](https://sevenlinks.ai/terms)
+
+## Contact
+
+- Email: jaffer@sevenlinks.ai
+- Location: Mumbai, India

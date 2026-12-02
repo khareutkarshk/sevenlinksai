@@ -1,0 +1,26 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page not found | SevenLinks" description="This page does not exist. Head back to the SevenLinks home page." noindex>
+	<main class="nf" data-tone="paper">
+		<p class="label">404</p>
+		<h1 class="head">That page <i>isn't here.</i></h1>
+		<p class="lede">The link may be old, or the address mistyped. The home page has everything we do.</p>
+		<p class="go"><a class="btn btn--primary" href="/">Back to home</a></p>
+	</main>
+</Layout>
+
+<style>
+	.nf {
+		min-height: 80svh;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: center;
+		gap: 20px;
+		padding: calc(var(--hdr) + 48px) var(--gutter) 80px;
+		max-width: var(--max);
+		margin-inline: auto;
+	}
+</style>

@@ -18,7 +18,7 @@ const { title, description, intro, updated, sections, closing } = Astro.props;
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 ---
 
-<Layout title={`${title} | SevenLinks`} description={description} tone="paper">
+<Layout title={/sevenlinks/i.test(title) ? `${title} | Human contact center` : `${title} | SevenLinks`} description={description} tone="paper">
 	<main class="doc" data-tone="paper">
 		<div class="doc__wrap">
 			<header class="doc__top">
