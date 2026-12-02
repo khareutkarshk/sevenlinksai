@@ -1,0 +1,177 @@
+{
+  "meta": {
+    "source": "https://sevenlinks.ai/",
+    "extractedOn": "2026-12-02",
+    "title": "SevenLinks | Human Contact Center, Powered by AI",
+    "description": "SevenLinks is a next-generation contact center combining expert human agents with AI assistance. We deliver measurable outcomes on fixed seat or pay-per-result pricing. Based in Mumbai.",
+    "keywords": "contact center, BPO, AI contact center, customer support outsourcing, outcome-based pricing, fixed seat contact center, Mumbai",
+    "ogDescription": "Expert human agents supercharged by AI. SevenLinks delivers measurable customer outcomes at fixed seat pricing or pure outcome-based models.",
+    "organization": { "name": "SevenLinks", "legalName": "SevenLinks Inc.", "locality": "Mumbai", "country": "IN" },
+    "font": "Inter (400, 500, 600, 700)",
+    "currentTheme": "dark, body background rgb(6,7,14)"
+  },
+  "contact": { "email": "jaffer@sevenlinks.ai", "location": "Mumbai, India", "ctaLinkAll": "mailto:jaffer@sevenlinks.ai" },
+  "nav": [
+    { "label": "Capabilities", "href": "/#platform" },
+    { "label": "How it Works", "href": "/#how-it-works" },
+    { "label": "Pricing", "href": "/#pricing" },
+    { "label": "Results", "href": "/#metrics" }
+  ],
+  "navCta": { "label": "Request Demo", "href": "mailto:jaffer@sevenlinks.ai" },
+  "pages": {
+    "home": {
+      "hero": {
+        "headline": "Human-First. AI-Powered.",
+        "headlineAccent": "The Contact Center Built for Outcomes",
+        "subheadline": "Expert human agents, supercharged by AI. SevenLinks delivers measurable customer outcomes at fixed seat pricing or pure outcome-based models that align our success with yours.",
+        "primaryCta": { "label": "Get a Proposal", "href": "mailto:jaffer@sevenlinks.ai" },
+        "secondaryCta": { "label": "See How It Works", "href": "#how-it-works" }
+      },
+      "capabilities": {
+        "id": "platform",
+        "title": "People and AI, Working Together",
+        "intro": "Legacy outsourcing throws agents at problems. SevenLinks equips every agent with intelligence, context, and the tools to resolve issues right the first time.",
+        "items": [
+          { "title": "Expert Human Agents", "body": "Trained, quality-assured agents who understand your brand voice, products, and customers. Not scripts, not bots." },
+          { "title": "AI-Assisted Efficiency", "body": "Real-time AI copilots surface the right answers, suggest next steps, and auto-draft responses so agents resolve faster." },
+          { "title": "Live Sentiment Intelligence", "body": "Every conversation is monitored for tone and frustration signals, alerting supervisors before issues escalate." },
+          { "title": "Deep CRM Integration", "body": "Connects natively to your existing CRM, helpdesk, and knowledge base. Agents have full context on every interaction." },
+          { "title": "Omnichannel Coverage", "body": "Voice, email, chat, and social unified under one roof with consistent SLAs across every channel." },
+          { "title": "Outcome Reporting", "body": "Transparent dashboards tracking CSAT, resolution rates, and business outcomes. Not just call volumes." }
+        ]
+      },
+      "howItWorks": {
+        "id": "how-it-works",
+        "title": "How SevenLinks Works",
+        "intro": "A seamless blend of trained human agents and AI tools, from first contact to resolution.",
+        "steps": [
+          { "step": 1, "title": "Contact Arrives", "body": "Inbound queries across voice, chat, email, or social land in a unified queue with full customer context loaded." },
+          { "step": 2, "title": "AI Surfaces Answers", "body": "The AI copilot instantly recommends resolutions, pulls relevant knowledge, and flags tone before the agent types a word." },
+          { "step": 3, "title": "Human Resolves", "body": "The agent focuses on empathy and judgment while AI handles the heavy lifting of information retrieval and drafting." },
+          { "step": 4, "title": "Outcome Tracked", "body": "Every interaction feeds your outcome dashboard: CSAT, first-contact resolution, and business impact, not just handle time." }
+        ]
+      },
+      "pricing": {
+        "id": "pricing",
+        "title": "Two Models. One Standard of Excellence.",
+        "intro": "Whether you want predictable costs or pure pay-for-performance, SevenLinks fits the way you operate.",
+        "plans": [
+          {
+            "name": "Fixed Seats",
+            "description": "Dedicated, fully-managed agents reserved exclusively for your brand. Predictable monthly pricing with guaranteed availability and SLAs.",
+            "features": [
+              "Dedicated agents, trained on your brand",
+              "Guaranteed seat availability",
+              "Monthly flat-rate pricing",
+              "Full quality monitoring included",
+              "Scales up or down quarterly"
+            ],
+            "cta": { "label": "Get Seat Pricing", "href": "mailto:jaffer@sevenlinks.ai" }
+          },
+          {
+            "name": "Outcome-Aligned Outcomes",
+            "nameNote": "Rendered as 'Outcome-Aligned' with 'Outcomes' as an accent on a second line",
+            "description": "Pay for what matters: resolved tickets, satisfied customers, or specific business results. We share the risk and the reward.",
+            "features": [
+              "Pay per resolution or outcome metric",
+              "Zero cost for unresolved interactions",
+              "Incentivizes our performance directly",
+              "Custom KPI definitions per contract",
+              "Ideal for high-volume variable demand"
+            ],
+            "cta": { "label": "Discuss Outcomes Model", "href": "mailto:jaffer@sevenlinks.ai" }
+          }
+        ]
+      },
+      "metrics": {
+        "id": "metrics",
+        "items": [
+          { "value": "4.8/5", "label": "Average CSAT Score" },
+          { "value": "91%", "label": "First Contact Resolution" },
+          { "value": "2M+", "label": "Interactions Handled" },
+          { "value": "40%", "label": "Faster Handle Time with AI" }
+        ]
+      },
+      "finalCta": {
+        "title": "Ready to see the difference?",
+        "body": "Whether you need dedicated seats or want to pay purely for outcomes, SevenLinks can have your team live within days, not months.",
+        "primaryCta": { "label": "Get a Proposal", "href": "mailto:jaffer@sevenlinks.ai" },
+        "secondaryCta": { "label": "Talk to Sales", "href": "mailto:jaffer@sevenlinks.ai" },
+        "trustBadge": "End-to-End Encryption"
+      }
+    },
+    "about": {
+      "path": "/about",
+      "title": "About SevenLinks",
+      "intro": "SevenLinks is a contact center partner built on a simple premise: outcomes matter more than headcount. We pair trained human agents with AI copilots so every conversation is handled with empathy, accuracy, and speed — whether you pay for a dedicated seat or purely for the results we deliver.",
+      "sections": [
+        { "heading": "Who we are", "body": "Based in Mumbai, our team combines contact center operators, AI engineers, and quality assurance specialists. We built SevenLinks after seeing legacy outsourcing vendors optimize for call volume instead of customer outcomes — we set out to build the opposite." },
+        { "heading": "What we deliver", "body": "Our agents are supported by AI tooling that surfaces answers, monitors sentiment in real time, and keeps every interaction connected to your CRM and knowledge base. The result is faster resolutions and transparent reporting on CSAT, first-contact resolution, and business impact, not just handle time." },
+        { "heading": "How we work with you", "body": "We offer two engagement models: fixed, dedicated seats with predictable monthly pricing, or outcome-based pricing where you pay only for resolved interactions. Either way, our success is tied directly to yours." }
+      ],
+      "closing": "Want to talk to our team? Reach out at jaffer@sevenlinks.ai."
+    },
+    "privacy": {
+      "path": "/privacy",
+      "title": "Privacy Policy",
+      "lastUpdated": "July 5, 2026",
+      "sections": [
+        { "heading": "Overview", "body": "SevenLinks (\"we\", \"us\", or \"our\") provides human- and AI-assisted contact center services. This policy explains what information we collect when you interact with our website or engage us as a service provider, how we use it, and the choices available to you." },
+        { "heading": "Information we collect", "body": "When you request a proposal or contact us through this site, we collect the information you provide directly, such as your name, company, email address, and the details of your inquiry. When we operate a contact center on behalf of a client, we process customer data in accordance with that client's instructions and our data processing agreement with them." },
+        { "heading": "How we use information", "body": "We use the information you provide to respond to inquiries, prepare proposals, and deliver the contact center services described on this site. We do not sell personal information to third parties." },
+        { "heading": "Data security", "body": "We apply end-to-end encryption and access controls to protect the data we handle, and we limit access to information on a need-to-know basis for agents and staff supporting your account." },
+        { "heading": "Contact us", "body": "If you have questions about this policy or wish to exercise your data rights, contact us at jaffer@sevenlinks.ai." }
+      ]
+    },
+    "terms": {
+      "path": "/terms",
+      "title": "Terms of Service",
+      "lastUpdated": "July 5, 2026",
+      "sections": [
+        { "heading": "Agreement to terms", "body": "These Terms of Service govern your use of the SevenLinks website and the contact center services described on it. By requesting a proposal, engaging our services, or otherwise using this site, you agree to these terms." },
+        { "heading": "Services", "body": "SevenLinks provides human agent and AI-assisted contact center services under either a fixed-seat or outcome-based engagement model. The specific scope, service levels, and pricing for any engagement are set out in a separate written agreement between SevenLinks and the client." },
+        { "heading": "Use of this website", "body": "Content on this site is provided for informational purposes about our services. You may not copy, reproduce, or redistribute this site's content without our prior written consent." },
+        { "heading": "Limitation of liability", "body": "Information on this website is provided \"as is\" without warranties of any kind. Specific service commitments, SLAs, and liability terms are governed by the signed service agreement with each client." },
+        { "heading": "Contact us", "body": "Questions about these terms can be sent to jaffer@sevenlinks.ai." }
+      ]
+    }
+  },
+  "footer": {
+    "tagline": "Human contact center excellence, supercharged by AI. We deliver outcomes on fixed seats or pay-per-result.",
+    "location": "Mumbai, India",
+    "email": "jaffer@sevenlinks.ai",
+    "columns": [
+      {
+        "title": "Platform",
+        "links": [
+          { "label": "AI Agents", "href": "/#platform" },
+          { "label": "Cognitive Routing", "href": "/#platform" },
+          { "label": "Integrations", "href": "/#platform" },
+          { "label": "Analytics", "href": "/#metrics" }
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          { "label": "About Us", "href": "/about" },
+          { "label": "Contact", "href": "mailto:jaffer@sevenlinks.ai" }
+        ]
+      },
+      {
+        "title": "Legal",
+        "links": [
+          { "label": "Privacy Policy", "href": "/privacy" },
+          { "label": "Terms of Service", "href": "/terms" }
+        ]
+      }
+    ],
+    "copyright": "© 2026 SevenLinks Inc. All rights reserved."
+  },
+  "notes": [
+    "Source site is a client-rendered React SPA, so content was extracted from the rendered DOM via browser, not raw HTML.",
+    "Images and the logo were intentionally ignored per request.",
+    "Canonical/og:url/JSON-LD in the live site point to a Replit dev URL; replace with the real production domain in the redesign.",
+    "Footer 'Platform' links (AI Agents, Cognitive Routing, Integrations, Analytics) only anchor to homepage sections; no dedicated pages exist.",
+    "Every CTA on the site is a mailto link to jaffer@sevenlinks.ai; there is no contact form."
+  ]
+}
