@@ -613,13 +613,29 @@ const bars = heights.map((h, n) => ({ h, n, warn: n >= 11 && n <= 17 }));
 		.grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+		/* below the desktop layout the picture sits in the flow, so each tile is as tall as its content */
+		.tile {
+			min-height: 0;
+			justify-content: flex-start;
+		}
+		.art {
+			position: relative;
+			inset: auto;
+			height: auto;
+			min-height: 0;
+			padding-top: 0;
+			margin-bottom: clamp(24px, 4vw, 36px);
+		}
+		.ui--ghost {
+			inset: -0.6em 1.4em auto;
+		}
+		.tile__copy {
+			margin-top: auto;
+		}
 	}
 	@media (max-width: 560px) {
 		.grid {
 			grid-template-columns: 1fr;
-		}
-		.tile {
-			min-height: 380px;
 		}
 		.art {
 			font-size: 13px;
