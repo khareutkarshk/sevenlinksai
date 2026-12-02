@@ -192,45 +192,27 @@ a {
 	margin-inline: auto;
 }
 
-/* a quiet label with one small round dot: the first link of the chain */
+/* a quiet section label */
 .label {
 	display: inline-flex;
 	align-items: center;
-	gap: 10px;
 	font-size: 14px;
 	font-weight: 600;
 	letter-spacing: 0.01em;
 	color: var(--azure-deep);
 }
-.label::before {
-	content: '';
-	width: 8px;
-	height: 8px;
-	border-radius: 50%;
-	background: var(--azure);
-	box-shadow: 0 0 0 4px rgba(34, 121, 238, 0.16);
-	flex: none;
-}
 .band--ink .label {
 	color: var(--azure-light);
 }
-.band--ink .label::before {
-	background: var(--aqua);
-	box-shadow: 0 0 0 4px rgba(111, 211, 230, 0.2);
-}
 .band--azure .label {
 	color: rgba(255, 255, 255, 0.86);
-}
-.band--azure .label::before {
-	background: #fff;
-	box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.24);
 }
 
 /* ------------------------------------------------------------------ type: five sizes */
 
 /* head: the duet. Line one in navy roman, line two in azure italic. */
 .head {
-	font-family: var(--serif);
+	font-family: var(--display);
 	font-size: clamp(38px, 4.7vw, 96px);
 	font-weight: 500;
 	line-height: 1.06;

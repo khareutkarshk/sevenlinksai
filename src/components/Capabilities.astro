@@ -1,257 +1,175 @@
 ---
-// Six capabilities as a ledger, and the one object: what an agent actually sees.
+// Six capabilities, set plainly: one fine-line icon, a title and a sentence each, on hairlines.
 const items = [
-	{ t: 'Expert human agents', b: 'People who know your brand and your customers. Not scripts, not bots.' },
-	{ t: 'AI beside every agent', b: 'A copilot finds the answer and drafts the reply, so agents move faster.' },
-	{ t: 'Tone alerts', b: 'Supervisors hear about frustration before it escalates.' },
-	{ t: 'Your CRM, connected', b: 'Works with your CRM, helpdesk and knowledge base.' },
-	{ t: 'Every channel', b: 'Voice, email, chat and social in one queue, with the same SLAs.' },
-	{ t: 'Reports on outcomes', b: 'CSAT, resolution and business results, not only call volumes.' },
+	{
+		t: 'Expert human agents',
+		b: 'People who know your brand and your customers. Not scripts, not bots.',
+		icon: 'M16 19v-1.5a3.5 3.5 0 0 0-3.5-3.5h-5A3.5 3.5 0 0 0 4 17.5V19M10 11a3.25 3.25 0 1 0 0-6.5 3.25 3.25 0 0 0 0 6.5ZM20 19v-1.5a3.5 3.5 0 0 0-2.6-3.4M14.9 4.7a3.25 3.25 0 0 1 0 6.1',
+	},
+	{
+		t: 'AI beside every agent',
+		b: 'A copilot finds the answer and drafts the reply, so agents move faster and customers wait less.',
+		icon: 'M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5ZM18.5 16l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7.7-1.8Z',
+	},
+	{
+		t: 'Tone alerts',
+		b: 'Supervisors hear about frustration before it escalates.',
+		icon: 'M4 12h2.2l1.6-5 3 11 2.6-9 1.6 3H20',
+	},
+	{
+		t: 'Your CRM, connected',
+		b: 'Works with your CRM, helpdesk and knowledge base, so every agent has the full context.',
+		icon: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 10 18.7l1-1',
+	},
+	{
+		t: 'Every channel',
+		b: 'Voice, email, chat and social in one queue, with the same SLAs on every channel.',
+		icon: 'M12 4 3.5 8.5 12 13l8.5-4.5L12 4ZM3.5 12.5 12 17l8.5-4.5M3.5 16.5 12 21l8.5-4.5',
+	},
+	{
+		t: 'Reports on outcomes',
+		b: 'CSAT, resolution and business results, not only call volumes.',
+		icon: 'M4.5 4.5v15h15M8.5 15v-3.5M12.5 15V8.5M16.5 15v-5.5',
+	},
 ];
 ---
 
 <section class="band band--paper2" id="platform" data-tone="paper">
 	<div class="wrap">
 		<div class="top">
-			<div>
-				<p class="label">Capabilities</p>
-				<h2 class="head">People and AI,<br /><i>working together.</i></h2>
-			</div>
+			<h2 class="head">People and AI,<br /><i>working together.</i></h2>
 			<p class="lede">Most outsourcing adds headcount. We give every agent the answer, the history and the next step.</p>
 		</div>
 
-		<div class="cols">
-			<ol class="ledger">
-				{
-					items.map((i, n) => (
-						<li>
-							<span class="ledger__n">0{n + 1}</span>
-							<div>
-								<h3>{i.t}</h3>
-								<p>{i.b}</p>
-							</div>
-						</li>
-					))
-				}
-			</ol>
-
-			<!-- what is on the agent's screen when the call changes something -->
-			<div class="object" data-story>
-				<div class="sheet">
-					<div class="row" data-s style="--i: 0">
-						<div>
-							<p class="sheet__title">Refund not received</p>
-							<p class="sheet__meta">Priya S. · Ganga Mobile · Recharge of ₹1,240</p>
-						</div>
-						<span class="chip">WhatsApp</span>
-					</div>
-
-					<div class="said" data-s style="--i: 1">
-						<p class="sheet__label">Customer</p>
-						<p class="said__hi" lang="hi">मेरा रिफंड अभी तक नहीं आया। 9 दिन हो गए।</p>
-						<p class="said__en">My refund still hasn't arrived. It has been 9 days.</p>
-						<p class="tone">
-							<span class="sheet__label">Tone</span>
-							<span class="tone__swap">
-								<b class="tone__from">Frustrated</b>
-								<b class="tone__to">Calm</b>
-							</span>
-						</p>
-					</div>
-
-					<div class="copilot" data-s style="--i: 2">
-						<p class="sheet__label copilot__label">AI · suggested reply</p>
-						<p class="ai">Your refund of ₹1,240 was issued on 3 November and reaches your account within 2 working days.</p>
-						<p class="copilot__src">Recharge, refund and the last 3 chats loaded from your CRM</p>
-					</div>
-
-					<div class="sheet__foot" data-s style="--i: 3">
-						<span class="done"
-							><i class="tick"
-								><svg viewBox="0 0 16 16" width="12" height="12"
-									><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg
-								></i
-							>Sent by Meera · saved to your helpdesk · 14:02 IST</span
-						>
-						<span>Example</span>
-					</div>
-				</div>
-			</div>
-		</div>
+		<ul class="grid" data-story>
+			{
+				items.map((i, n) => (
+					<li data-s style={`--i: ${n * 0.5}`}>
+						<span class="ico" aria-hidden="true">
+							<svg viewBox="0 0 24 24" width="24" height="24">
+								<path d={i.icon} fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+							</svg>
+						</span>
+						<h3>{i.t}</h3>
+						<p>{i.b}</p>
+					</li>
+				))
+			}
+		</ul>
 	</div>
 </section>
 
 <style>
+	#platform {
+		padding-block: clamp(64px, 10vh, 120px);
+	}
 	.top {
 		display: grid;
 		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-		gap: clamp(24px, 5vw, 80px);
+		gap: clamp(20px, 5vw, 80px);
 		align-items: end;
-		margin-bottom: clamp(40px, 7vh, 72px);
+		margin-bottom: clamp(40px, 7vh, 80px);
 	}
 	.top .head {
-		margin-top: 22px;
+		font-size: clamp(34px, 3.9vw, 76px);
 	}
 	.top .lede {
 		margin-top: 0;
-	}
-	.cols {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
-		gap: clamp(32px, 6vw, 96px);
-		align-items: start;
+		max-width: 40ch;
+		font-size: clamp(16px, 1.2vw, 22px);
 	}
 
-	.ledger {
+	/* hairlines only: no cards, no shadows */
+	.grid {
 		display: grid;
-		gap: 4px;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		border-top: 1px solid var(--rule-strong);
 	}
-	.ledger li {
-		display: grid;
-		grid-template-columns: 52px 1fr;
-		gap: 8px;
-		align-items: start;
-		padding: 18px 20px 19px 14px;
-		border-radius: 20px;
-		transition:
-			background-color 0.3s var(--ease-out),
-			box-shadow 0.3s var(--ease-out);
+	.grid li {
+		position: relative;
+		padding: clamp(28px, 3vw, 48px) clamp(20px, 2.6vw, 44px) clamp(32px, 3.4vw, 56px) 0;
+		border-bottom: 1px solid var(--rule);
 	}
-	.ledger li:hover {
-		background: #fff;
-		box-shadow: var(--shadow-card);
+	.grid li:not(:nth-child(3n + 1)) {
+		padding-left: clamp(20px, 2.6vw, 44px);
+		border-left: 1px solid var(--rule);
 	}
-	.ledger__n {
-		display: grid;
+	/* a thin azure line draws in along the top of each item on hover */
+	.grid li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		top: -1px;
+		height: 2px;
+		background: linear-gradient(90deg, var(--azure), var(--aqua));
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 0.6s var(--ease-out);
+	}
+	.grid li:hover::before {
+		transform: scaleX(1);
+	}
+	.ico {
+		display: inline-grid;
 		place-items: center;
-		width: 34px;
-		height: 34px;
-		margin-top: 1px;
-		border-radius: 50%;
+		width: clamp(44px, 3.4vw, 60px);
+		aspect-ratio: 1;
+		margin-bottom: clamp(24px, 3vw, 44px);
+		border-radius: 14px;
 		background: var(--azure-soft);
-		font-size: 13px;
-		font-weight: 600;
 		color: var(--azure-deep);
+		transition:
+			background-color 0.4s var(--ease-out),
+			color 0.4s var(--ease-out);
 	}
-	.ledger h3 {
+	.ico svg {
+		width: 52%;
+		height: 52%;
+	}
+	.grid li:hover .ico {
+		background: var(--azure);
+		color: #fff;
+	}
+	.grid h3 {
 		font-family: var(--display);
-		font-size: clamp(22px, 2vw, 28px);
+		font-size: clamp(20px, 1.7vw, 32px);
 		font-weight: 500;
 		letter-spacing: -0.025em;
 		line-height: 1.15;
 	}
-	.ledger p {
-		margin-top: 5px;
-		max-width: 50ch;
-		font-size: 15.5px;
-		line-height: 1.5;
-		color: var(--ink-2);
-	}
-
-	.object {
-		min-width: 0;
-		justify-self: end;
-		width: 100%;
-	}
-	.row {
-		display: flex;
-		align-items: flex-start;
-		justify-content: space-between;
-		gap: 16px;
-	}
-	.said {
-		margin-top: 24px;
-		padding-top: 18px;
-		border-top: 1px solid var(--rule);
-	}
-	.said__hi {
-		margin-top: 8px;
-		font-size: 19px;
-		line-height: 1.5;
-	}
-	.said__en {
-		margin-top: 2px;
-		font-size: 13.5px;
-		color: var(--ink-3);
-	}
-	.tone {
-		margin-top: 12px;
-		display: flex;
-		align-items: baseline;
-		gap: 12px;
-		font-size: 13px;
-	}
-	.tone__swap {
-		position: relative;
-		display: inline-block;
-		min-width: 6em;
-		height: 1.3em;
-	}
-	.tone__swap b {
-		position: absolute;
-		left: 0;
-		font-size: 13px;
-		font-weight: 600;
-		transition: opacity 0.6s var(--ease-out);
-	}
-	.tone__to {
-		opacity: 0;
-		color: var(--azure);
-	}
-	/* the tone settles once the reply has gone out */
-	:global(.js) [data-story].is-in .tone__from {
-		opacity: 0;
-		transition-delay: 1.9s;
-	}
-	:global(.js) [data-story].is-in .tone__to {
-		opacity: 1;
-		transition-delay: 1.9s;
-	}
-	:global(html:not(.js)) .tone__from {
-		opacity: 0;
-	}
-	:global(html:not(.js)) .tone__to {
-		opacity: 1;
-	}
-
-	.copilot {
-		margin-top: 18px;
-		padding: 16px 18px;
-		border-radius: 18px 18px 18px 6px;
-		background: linear-gradient(160deg, #e8f0ff, #dcecfd);
-	}
-	.copilot__label {
-		margin-bottom: 6px;
-		color: var(--azure-deep);
-	}
-	.copilot__src {
+	.grid p {
 		margin-top: 10px;
-		font-size: 12.5px;
-		color: var(--azure-deep);
-		opacity: 0.72;
-	}
-	.done {
-		display: inline-flex;
-		align-items: center;
-		gap: 9px;
+		max-width: 34ch;
+		font-size: clamp(15px, 1vw, 19px);
+		line-height: 1.55;
 		color: var(--ink-2);
 	}
 
 	@media (max-width: 960px) {
-		.top,
-		.cols {
+		.top {
 			grid-template-columns: 1fr;
 		}
-		.object {
-			justify-self: start;
+		.grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.grid li {
+			padding-left: 0;
+			border-left: 0;
+		}
+		.grid li:nth-child(even) {
+			padding-left: clamp(20px, 4vw, 36px);
+			border-left: 1px solid var(--rule);
 		}
 	}
-	@media (prefers-reduced-motion: reduce) {
-		.tone__from {
-			opacity: 0 !important;
+	@media (max-width: 560px) {
+		.grid {
+			grid-template-columns: 1fr;
 		}
-		.tone__to {
-			opacity: 1 !important;
+		.grid li,
+		.grid li:nth-child(even) {
+			padding-left: 0;
+			border-left: 0;
 		}
 	}
 </style>
