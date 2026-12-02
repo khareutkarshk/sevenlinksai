@@ -1,0 +1,87 @@
+---
+// The four figures from sevenlinks.ai, as a quiet strip under the hero. Nothing here is invented.
+const figures = [
+	{ count: 4.8, decimals: 1, unit: '/5', label: 'Average CSAT score' },
+	{ count: 91, decimals: 0, unit: '%', label: 'First-contact resolution' },
+	{ count: 2, decimals: 0, unit: 'M+', label: 'Interactions handled' },
+	{ count: 40, decimals: 0, unit: '%', label: 'Faster handle time with AI' },
+];
+---
+
+<section class="stats" id="metrics" aria-label="Results across clients" data-tone="paper">
+	<div class="wrap">
+		<dl class="figures" data-story>
+			{
+				figures.map((f, n) => (
+					<div class="figure" data-s style={`--i: ${n * 0.25}`}>
+						<dd>
+							<span data-count={f.count} data-decimals={f.decimals}>{f.count.toFixed(f.decimals)}</span>
+							<small>{f.unit}</small>
+						</dd>
+						<dt>{f.label}</dt>
+					</div>
+				))
+			}
+		</dl>
+	</div>
+</section>
+
+<style>
+	.stats {
+		background: var(--paper-2);
+		border-block: 1px solid var(--rule);
+	}
+	.figures {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+	.figure {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+		padding: clamp(28px, 4vw, 56px) clamp(20px, 2.4vw, 40px);
+		border-left: 1px solid var(--rule);
+	}
+	.figure:first-child {
+		padding-left: 0;
+		border-left: 0;
+	}
+	.figure dd {
+		font-family: var(--display);
+		font-size: clamp(44px, 4.4vw, 80px);
+		font-weight: 500;
+		line-height: 1;
+		letter-spacing: -0.045em;
+		font-variant-numeric: tabular-nums;
+		color: var(--ink);
+	}
+	.figure small {
+		margin-left: 0.05em;
+		font-size: 0.45em;
+		font-style: normal;
+		letter-spacing: -0.02em;
+		color: var(--azure);
+	}
+	.figure dt {
+		font-size: clamp(14px, 1vw, 17px);
+		line-height: 1.4;
+		color: var(--ink-2);
+	}
+
+	@media (max-width: 760px) {
+		.figures {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.figure {
+			padding: 28px 20px;
+			border-top: 1px solid var(--rule);
+		}
+		.figure:nth-child(-n + 2) {
+			border-top: 0;
+		}
+		.figure:nth-child(odd) {
+			padding-left: 0;
+			border-left: 0;
+		}
+	}
+</style>
