@@ -1,0 +1,102 @@
+---
+// Every answer here restates something the live site already says.
+const qa = [
+	{ q: 'How quickly can we start?', a: 'Your team can be live within days, not months.' },
+	{ q: 'What do we pay for interactions you don’t resolve?', a: 'On the outcome model, nothing. You pay for resolved tickets, satisfied customers or the results we agree in the contract.' },
+	{ q: 'Can we change the number of seats?', a: 'Yes. Fixed seats scale up or down every quarter, and availability is guaranteed while you hold them.' },
+	{ q: 'Which channels do agents cover?', a: 'Voice, email, chat and social, all in one queue, with the same SLAs on every channel.' },
+	{ q: 'Will agents see our customer history?', a: 'Yes. SevenLinks connects to your CRM, helpdesk and knowledge base, so an agent has the full context of each interaction.' },
+	{ q: 'Where are you based?', a: 'In Mumbai, India. For anything else, write to jaffer@sevenlinks.ai.' },
+];
+---
+
+<section class="band band--paper2" id="faq" data-tone="paper">
+	<div class="wrap cols">
+		<div class="side">
+			<p class="label">Questions</p>
+			<h2 class="head">Things people<br /><i>ask first.</i></h2>
+			<p class="lede">Short answers, taken from how we work today.</p>
+			<p class="more"><a class="link" href="mailto:jaffer@sevenlinks.ai">Ask us something else</a></p>
+		</div>
+
+		<div class="qa">
+			{
+				qa.map((x) => (
+					<details>
+						<summary>{x.q}</summary>
+						<p>{x.a}</p>
+					</details>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.cols {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		gap: clamp(32px, 7vw, 120px);
+		align-items: start;
+	}
+	.side .head {
+		margin-top: 22px;
+	}
+	.more {
+		margin-top: 22px;
+		font-size: 16px;
+		color: var(--cobalt-deep);
+	}
+
+	.qa {
+		border-top: 1px solid var(--rule-ink);
+	}
+	details {
+		border-bottom: 1px solid var(--rule);
+	}
+	summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 24px;
+		min-height: 72px;
+		padding: 16px 0;
+		font-family: var(--serif);
+		font-size: clamp(21px, 2vw, 28px);
+		font-weight: 400;
+		letter-spacing: -0.02em;
+		line-height: 1.15;
+		cursor: pointer;
+		list-style: none;
+	}
+	summary::-webkit-details-marker {
+		display: none;
+	}
+	/* the + turns into a × */
+	summary::after {
+		content: '+';
+		flex: none;
+		font-family: var(--mono);
+		font-size: 22px;
+		font-weight: 400;
+		line-height: 1;
+		color: var(--cobalt);
+		transition: transform 0.3s var(--ease-out);
+	}
+	details[open] summary::after {
+		transform: rotate(45deg);
+	}
+	details p {
+		max-width: 56ch;
+		padding: 0 56px 24px 0;
+		font-size: 16.5px;
+		line-height: 1.6;
+		color: var(--ink-2);
+	}
+
+	@media (max-width: 960px) {
+		.cols {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

@@ -1,0 +1,148 @@
+---
+// The offer as a rate card: two columns on one rule. Copy follows the live site; no prices are invented.
+const plans = [
+	{
+		name: 'Fixed seats',
+		line: 'Agents reserved for your brand, at a flat monthly rate.',
+		rows: [
+			'Dedicated agents, trained on your brand',
+			'Seat availability guaranteed',
+			'One flat rate each month',
+			'Quality monitoring included',
+			'Scale up or down every quarter',
+		],
+		cta: { label: 'Get seat pricing', primary: true },
+	},
+	{
+		name: 'Pay per outcome',
+		line: 'Pay for resolved tickets, happy customers or the results you name.',
+		rows: [
+			'Billed per resolution or outcome metric',
+			'Nothing for interactions we don’t resolve',
+			'Our earnings follow our performance',
+			'KPIs defined per contract',
+			'Suits high, uneven volumes',
+		],
+		cta: { label: 'Discuss the outcome model', primary: false },
+	},
+];
+---
+
+<section class="band band--paper" id="pricing" data-tone="paper">
+	<div class="wrap">
+		<div class="top">
+			<div>
+				<p class="label">Pricing</p>
+				<h2 class="head">Pay per seat,<br /><i>or pay per result.</i></h2>
+			</div>
+			<p class="lede">Choose the model that fits how your volume behaves. We share the risk either way.</p>
+		</div>
+
+		<div class="plans" data-story>
+			{
+				plans.map((p, n) => (
+					<article class="plan" data-s style={`--i: ${n}`}>
+						<h3 class="plan__name">{p.name}</h3>
+						<p class="plan__line">{p.line}</p>
+						<ul class="plan__rows">
+							{p.rows.map((r) => <li>{r}</li>)}
+						</ul>
+						<a class:list={['btn', p.cta.primary ? 'btn--primary' : 'btn--quiet']} href="mailto:jaffer@sevenlinks.ai">
+							{p.cta.label}
+						</a>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.top {
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		gap: clamp(24px, 5vw, 80px);
+		align-items: end;
+		margin-bottom: clamp(40px, 7vh, 72px);
+	}
+	.top .head {
+		margin-top: 22px;
+	}
+	.top .lede {
+		margin-top: 0;
+	}
+
+	.plans {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		border-top: 1px solid var(--rule-ink);
+		border-bottom: 1px solid var(--rule-ink);
+	}
+	.plan {
+		padding: clamp(28px, 3.4vw, 52px) clamp(0px, 3vw, 48px) clamp(28px, 3.4vw, 52px) 0;
+		display: flex;
+		flex-direction: column;
+	}
+	.plan + .plan {
+		padding-left: clamp(24px, 3.4vw, 52px);
+		padding-right: 0;
+		border-left: 1px solid var(--rule-ink);
+	}
+	.plan__name {
+		font-family: var(--serif);
+		font-size: clamp(32px, 3.4vw, 50px);
+		font-weight: 400;
+		letter-spacing: -0.03em;
+		line-height: 1.05;
+	}
+	.plan__line {
+		margin-top: 12px;
+		max-width: 32ch;
+		font-size: 17px;
+		line-height: 1.45;
+		color: var(--ink-2);
+	}
+	.plan__rows {
+		margin: 30px 0 34px;
+		border-top: 1px solid var(--rule);
+	}
+	.plan__rows li {
+		position: relative;
+		padding: 13px 0 13px 22px;
+		border-bottom: 1px solid var(--rule);
+		font-size: 16px;
+	}
+	.plan__rows li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 21px;
+		width: 7px;
+		height: 7px;
+		background: var(--cobalt);
+	}
+	.plan .btn {
+		margin-top: auto;
+		align-self: flex-start;
+	}
+
+	@media (max-width: 960px) {
+		.top {
+			grid-template-columns: 1fr;
+		}
+	}
+	@media (max-width: 760px) {
+		.plans {
+			grid-template-columns: 1fr;
+		}
+		.plan,
+		.plan + .plan {
+			padding-left: 0;
+			padding-right: 0;
+		}
+		.plan + .plan {
+			border-left: 0;
+			border-top: 1px solid var(--rule-ink);
+		}
+	}
+</style>

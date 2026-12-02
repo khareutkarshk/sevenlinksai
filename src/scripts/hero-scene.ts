@@ -34,8 +34,8 @@ precision highp float;
 uniform vec2  uRes;
 uniform float uTime;
 uniform vec2  uPointer;
-uniform vec2  uFocus;
-uniform vec2  uCursor;
+uniform vec2  uFocus;   // orb centre, height-normalised
+uniform float uOrbR;    // orb radius, height-normalised
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
 float noise(vec2 p){
@@ -51,30 +51,22 @@ float fbm(vec2 p){
 
 void main(){
   vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
-  vec2 par = uPointer * 0.035;
+  vec2 par = uPointer * 0.02;
 
-  vec3 VOID  = vec3(0.012, 0.040, 0.125);
-  vec3 NIGHT = vec3(0.028, 0.095, 0.28);
-  vec3 NEEL  = vec3(0.16, 0.31, 0.64);
-  vec3 KESAR = vec3(1.0, 0.42, 0.10);
+  // bone paper (#f2ede3), with a faint tooth so it never reads as a flat fill
+  vec3 PAPER = vec3(0.888, 0.847, 0.768);
+  vec3 col = PAPER;
+  float tooth = fbm(uv * 2.4 + vec2(uTime * 0.004, 0.0));
+  col *= 0.972 + 0.056 * tooth;
 
-  vec2 d = (uv - uFocus - par) * vec2(0.85, 1.0);
-  float r2 = dot(d, d);
-  vec3 col = mix(VOID, NIGHT, exp(-r2 * 1.0));
-  col += NEEL * exp(-r2 * 3.2) * 0.20;
-  // one warm breath, low and to the right, echoing the saffron side of the orb
-  vec2 w = uv - uFocus - vec2(0.22, -0.20) - par * 1.6;
-  col += KESAR * exp(-dot(w, w) * 4.5) * 0.07;
+  // a soft contact shadow under the orb, as if lit from the upper left
+  vec2 c = uv - (uFocus + vec2(0.18 * uOrbR, -1.0 * uOrbR)) - par * 0.6;
+  c *= vec2(1.0, 3.2);
+  float sh = exp(-dot(c, c) / (uOrbR * uOrbR * 0.62));
+  col *= 1.0 - 0.30 * sh;
+  col *= mix(vec3(1.0), vec3(0.86, 0.88, 1.0), sh * 0.7);
 
-  // very slow smoke, only enough to keep the dark from looking flat
-  float n = fbm(uv * 1.3 + par * 2.0 + vec2(uTime * 0.012, 0.0));
-  col *= 0.88 + 0.26 * n;
-
-  // a quiet halo that follows the cursor
-  vec2 c = uv - uCursor;
-  col += vec3(0.35, 0.55, 1.0) * exp(-dot(c, c) * 9.0) * 0.045;
-
-  gl_FragColor = vec4(col * 0.66, 1.0);
+  gl_FragColor = vec4(col, 1.0);
 }
 `;
 
@@ -187,42 +179,34 @@ float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453
 void main(){
   vec3 n = normalize(vN);
 
-  // matte, wrapped light: no specular, so nothing can look glossy
-  vec3 L1 = normalize(vec3(-0.50, 0.60, 0.65));   // cool key, upper left
-  vec3 L2 = normalize(vec3(0.75, -0.45, 0.35));   // warm bounce, lower right
-  float wrap = dot(n, L1) * 0.5 + 0.5;
-  float key = pow(wrap, 2.5);
-  float bounce = pow(max(dot(n, L2), 0.0), 3.2);
+  // matte, wrapped light and no specular, so nothing can look glossy
+  vec3 L1 = normalize(vec3(-0.45, 0.60, 0.66));   // key, upper left
+  vec3 L2 = normalize(vec3(0.80, -0.50, 0.30));   // bounce off the paper, lower right
+  float key = pow(dot(n, L1) * 0.5 + 0.5, 2.1);
+  float bounce = pow(max(dot(n, L2), 0.0), 2.6);
 
-  vec3 deep = vec3(0.014, 0.040, 0.125);
-  vec3 mid  = vec3(0.085, 0.200, 0.520);
-  vec3 lite = vec3(0.330, 0.490, 0.880);
-  vec3 col = mix(deep, mid, smoothstep(0.04, 0.70, key));
-  col = mix(col, lite, smoothstep(0.62, 1.0, key) * 0.75);
-  col += vec3(1.0, 0.50, 0.20) * bounce * 0.55;
-  // a thin cool edge on the lit side to hold the silhouette against the dark
-  float rimLit = pow(1.0 - clamp(n.z, 0.0, 1.0), 3.0) * smoothstep(0.35, 0.9, dot(n, L1) * 0.5 + 0.5);
-  col += vec3(0.30, 0.45, 0.85) * rimLit * 0.30;
+  vec3 deep = vec3(0.004, 0.006, 0.070);          // ink-blue shadow
+  vec3 mid  = vec3(0.023, 0.050, 0.871);          // cobalt, #2a3ff0
+  vec3 lite = vec3(0.300, 0.380, 1.000);          // light cobalt
+  vec3 col = mix(deep, mid, smoothstep(0.02, 0.62, key));
+  col = mix(col, lite, smoothstep(0.66, 1.0, key) * 0.5);
+  col += vec3(0.90, 0.78, 0.60) * bounce * 0.42;   // warm paper light on the shadow side
 
-  // the edge falls away into the dark instead of glowing, which is what gives it weight
-  float fres = pow(1.0 - clamp(n.z, 0.0, 1.0), 2.4);
-  col = mix(col, deep * 0.7, fres * 0.38);
-  col *= 0.9 + 0.2 * smoothstep(-0.12, 0.12, vH);
+  // the edge sinks toward ink, which gives the sphere weight on a light page
+  float fres = pow(1.0 - clamp(n.z, 0.0, 1.0), 2.6);
+  col = mix(col, deep, fres * 0.5);
+  col *= 0.92 + 0.16 * smoothstep(-0.12, 0.12, vH);
 
-  // a slow drift of colour under the skin: cool teal-blue into soft saffron and back.
-  // Kept low and soft, so it reads as life in the surface, not a pattern.
+  // a slow drift under the skin: lighter cobalt and a trace of cream. Kept low.
   float t = uTime;
   float f1 = 0.5 + 0.5 * sin(vD.x * 3.1 + sin(vD.y * 2.6 + t * 0.30) * 1.6 + t * 0.22);
   float f2 = 0.5 + 0.5 * sin(vD.y * 3.4 - vD.z * 2.2 + sin(vD.x * 2.1 - t * 0.26) * 1.4 - t * 0.18);
   float lit = smoothstep(0.1, 0.7, key);
-  col += vec3(0.10, 0.52, 0.78) * pow(f1, 2.2) * (0.05 + 0.15 * lit);
-  col += vec3(1.00, 0.52, 0.22) * pow(f2, 3.0) * (0.03 + 0.09 * lit);
+  col += vec3(0.06, 0.12, 0.60) * pow(f1, 2.2) * (0.04 + 0.16 * lit);
+  col += vec3(0.80, 0.64, 0.46) * pow(f2, 3.0) * (0.02 + 0.06 * lit);
 
-  // toward the headline the orb settles back into the ground, so the text stays crisp
-  col *= mix(0.46, 1.0, smoothstep(-0.92, -0.18, vRelY));
-
-  col += (hash(gl_FragCoord.xy) - 0.5) * 0.02;       // dither, so the gradient never bands
-  gl_FragColor = vec4(min(col, vec3(0.9)), 1.0);
+  col += (hash(gl_FragCoord.xy) - 0.5) * 0.02;
+  gl_FragColor = vec4(min(col, vec3(0.95)), 1.0);
 }
 `;
 
@@ -285,9 +269,7 @@ const FINISH = {
 		float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 		void main(){
 			vec3 col = texture2D(tDiffuse, vUv).rgb;
-			vec2 c = vUv - 0.5;
-			col *= 1.0 - 0.6 * dot(c, c) * 1.5;
-			col += (hash(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5) * 0.022;
+			col += (hash(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5) * 0.026;
 			gl_FragColor = vec4(col, 1.0);
 		}
 	`,
@@ -304,7 +286,7 @@ export function mountHeroScene({ hero, canvas, stage, reduceMotion }: Options) {
 	}
 	const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
 	renderer.setPixelRatio(dpr);
-	renderer.toneMapping = THREE.NeutralToneMapping;
+	renderer.toneMapping = THREE.NoToneMapping; // the paper has to stay exactly paper
 
 	const scene = new THREE.Scene();
 	const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 80);
@@ -321,7 +303,7 @@ export function mountHeroScene({ hero, canvas, stage, reduceMotion }: Options) {
 			uTime: { value: 0 },
 			uPointer: { value: new THREE.Vector2() },
 			uFocus: { value: new THREE.Vector2() },
-			uCursor: { value: new THREE.Vector2() },
+			uOrbR: { value: 0.3 },
 		},
 	});
 	const bg = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMat);
@@ -364,7 +346,6 @@ export function mountHeroScene({ hero, canvas, stage, reduceMotion }: Options) {
 	core.scale.setScalar(3.4);
 	core.position.z = -1.8;
 	core.renderOrder = -5;
-	root.add(core);
 
 	/* a few far specks */
 	const DN = 140;
@@ -389,7 +370,6 @@ export function mountHeroScene({ hero, canvas, stage, reduceMotion }: Options) {
 	});
 	const dust = new THREE.Points(dustGeo, dustMat);
 	dust.frustumCulled = false;
-	scene.add(dust);
 
 	/* post */
 	const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(2, 2, { type: THREE.HalfFloatType, samples: 4 }));
@@ -419,7 +399,9 @@ export function mountHeroScene({ hero, canvas, stage, reduceMotion }: Options) {
 		const sr = stage.getBoundingClientRect();
 		const cx = sr.left - hr.left + sr.width / 2;
 		const cy = sr.top - hr.top + sr.height / 2;
-		radius = Math.min(0.38 * Math.min(sr.width, sr.height), heroW * 0.44) * unit;
+		const rPx = Math.min(0.38 * Math.min(sr.width, sr.height), heroW * 0.44);
+		radius = rPx * unit;
+		bgMat.uniforms.uOrbR.value = rPx / heroH;
 		centre.set((cx - heroW / 2) * unit, -(cy - heroH / 2) * unit, 0);
 		root.position.copy(centre);
 		root.scale.setScalar(radius);
@@ -490,7 +472,6 @@ export function mountHeroScene({ hero, canvas, stage, reduceMotion }: Options) {
 
 		bgMat.uniforms.uTime.value = t;
 		bgMat.uniforms.uPointer.value.copy(ndcSmooth);
-		bgMat.uniforms.uCursor.value.set((ndcSmooth.x * heroW) / (2 * heroH), ndcSmooth.y * 0.5);
 		dustMat.uniforms.uTime.value = t;
 		finish.uniforms.uTime.value = t;
 

@@ -1,0 +1,152 @@
+---
+// One long-form page: title, date, a sticky contents column, and the text in a 680px column at 17px.
+import Layout from './Layout.astro';
+
+interface Section {
+	heading: string;
+	body: string;
+}
+interface Props {
+	title: string;
+	description: string;
+	intro?: string;
+	updated?: string;
+	sections: Section[];
+	closing?: string;
+}
+const { title, description, intro, updated, sections, closing } = Astro.props;
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+---
+
+<Layout title={`${title} | SevenLinks`} description={description} tone="paper">
+	<main class="doc" data-tone="paper">
+		<div class="doc__wrap">
+			<header class="doc__top">
+				<h1 class="head">{title}</h1>
+				{updated && <p class="small">Last updated {updated}</p>}
+			</header>
+
+			<div class="doc__grid">
+				<nav class="doc__toc" aria-label="On this page">
+					<ul>
+						{sections.map((s) => (
+							<li>
+								<a href={`#${slug(s.heading)}`}>{s.heading}</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+
+				<div class="doc__body">
+					{intro && <p class="doc__intro">{intro}</p>}
+					{
+						sections.map((s) => (
+							<section id={slug(s.heading)}>
+								<h2>{s.heading}</h2>
+								<p>{s.body}</p>
+							</section>
+						))
+					}
+					{closing && <p class="doc__closing">{closing}</p>}
+				</div>
+			</div>
+		</div>
+	</main>
+</Layout>
+
+<style>
+	.doc {
+		padding: calc(var(--hdr) + clamp(48px, 9vh, 104px)) var(--gutter) clamp(72px, 12vh, 140px);
+	}
+	.doc__wrap {
+		max-width: var(--max);
+		margin: 0 auto;
+	}
+	.doc__top {
+		padding-bottom: clamp(32px, 6vh, 64px);
+		border-bottom: 1px solid var(--rule-ink);
+	}
+	.doc__top .head {
+		font-size: clamp(48px, 8vw, 120px);
+		letter-spacing: -0.04em;
+		line-height: 0.95;
+	}
+	.doc__top .small {
+		margin-top: 18px;
+		font-family: var(--mono);
+		font-size: 12px;
+		letter-spacing: 0.04em;
+	}
+	.doc__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 4fr) minmax(0, 680px) minmax(0, 2fr);
+		gap: clamp(24px, 5vw, 72px);
+		padding-top: clamp(32px, 6vh, 64px);
+	}
+	.doc__toc {
+		position: sticky;
+		top: calc(var(--hdr) + 24px);
+		align-self: start;
+	}
+	.doc__toc a {
+		display: block;
+		padding: 8px 0;
+		font-family: var(--mono);
+		font-size: 12px;
+		letter-spacing: 0.04em;
+		color: var(--ink-3);
+		transition: color 0.2s var(--ease-out);
+	}
+	.doc__toc a:hover {
+		color: var(--cobalt);
+	}
+	.doc__body {
+		grid-column: 2;
+		font-size: 17.5px;
+		line-height: 1.6;
+		color: var(--ink-2);
+	}
+	.doc__intro {
+		font-family: var(--serif);
+		font-size: clamp(24px, 2.4vw, 32px);
+		line-height: 1.3;
+		letter-spacing: -0.015em;
+		color: var(--ink);
+		margin-bottom: 8px;
+	}
+	.doc__body section {
+		padding-top: 40px;
+		scroll-margin-top: calc(var(--hdr) + 12px);
+	}
+	.doc__body h2 {
+		font-family: var(--serif);
+		font-size: 28px;
+		font-weight: 400;
+		letter-spacing: -0.02em;
+		line-height: 1.15;
+		color: var(--ink);
+		margin-bottom: 10px;
+	}
+	.doc__closing {
+		margin-top: 52px;
+		padding-top: 24px;
+		border-top: 1px solid var(--rule-ink);
+		color: var(--ink);
+	}
+	@media (max-width: 960px) {
+		.doc__grid {
+			grid-template-columns: 1fr;
+		}
+		.doc__toc {
+			position: static;
+		}
+		.doc__toc ul {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0 20px;
+		}
+		.doc__body {
+			grid-column: 1;
+		}
+	}
+</style>

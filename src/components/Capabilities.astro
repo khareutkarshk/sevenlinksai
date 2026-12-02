@@ -1,0 +1,245 @@
+---
+// Six capabilities as a ledger, and the one object: what an agent actually sees.
+const items = [
+	{ t: 'Expert human agents', b: 'People who know your brand and your customers. Not scripts, not bots.' },
+	{ t: 'AI beside every agent', b: 'A copilot finds the answer and drafts the reply, so agents move faster.' },
+	{ t: 'Tone alerts', b: 'Supervisors hear about frustration before it escalates.' },
+	{ t: 'Your CRM, connected', b: 'Works with your CRM, helpdesk and knowledge base.' },
+	{ t: 'Every channel', b: 'Voice, email, chat and social in one queue, with the same SLAs.' },
+	{ t: 'Reports on outcomes', b: 'CSAT, resolution and business results, not only call volumes.' },
+];
+---
+
+<section class="band band--paper2" id="platform" data-tone="paper">
+	<div class="wrap">
+		<div class="top">
+			<div>
+				<p class="label">Capabilities</p>
+				<h2 class="head">People and AI,<br /><i>working together.</i></h2>
+			</div>
+			<p class="lede">Most outsourcing adds headcount. We give every agent the answer, the history and the next step.</p>
+		</div>
+
+		<div class="cols">
+			<ol class="ledger">
+				{
+					items.map((i, n) => (
+						<li>
+							<span class="ledger__n">0{n + 1}</span>
+							<div>
+								<h3>{i.t}</h3>
+								<p>{i.b}</p>
+							</div>
+						</li>
+					))
+				}
+			</ol>
+
+			<!-- what is on the agent's screen when the call changes something -->
+			<div class="object" data-story>
+				<div class="sheet">
+					<div class="row" data-s style="--i: 0">
+						<div>
+							<p class="sheet__title">Refund not received</p>
+							<p class="sheet__meta">Priya S. · Ganga Mobile · Recharge of ₹1,240</p>
+						</div>
+						<span class="chip">WhatsApp</span>
+					</div>
+
+					<div class="said" data-s style="--i: 1">
+						<p class="sheet__label">Customer</p>
+						<p class="said__hi" lang="hi">मेरा रिफंड अभी तक नहीं आया। 9 दिन हो गए।</p>
+						<p class="said__en">My refund still hasn't arrived. It has been 9 days.</p>
+						<p class="tone">
+							<span class="sheet__label">Tone</span>
+							<span class="tone__swap">
+								<b class="tone__from">Frustrated</b>
+								<b class="tone__to">Calm</b>
+							</span>
+						</p>
+					</div>
+
+					<div class="copilot" data-s style="--i: 2">
+						<p class="sheet__label copilot__label">AI · suggested reply</p>
+						<p class="ai">Your refund of ₹1,240 was issued on 3 November and reaches your account within 2 working days.</p>
+						<p class="copilot__src">Recharge, refund and the last 3 chats loaded from your CRM</p>
+					</div>
+
+					<div class="sheet__foot" data-s style="--i: 3">
+						<span class="done"
+							><i class="tick"
+								><svg viewBox="0 0 16 16" width="12" height="12"
+									><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"></path></svg
+								></i
+							>Sent by Meera · saved to your helpdesk · 14:02 IST</span
+						>
+						<span>Example</span>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.top {
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		gap: clamp(24px, 5vw, 80px);
+		align-items: end;
+		margin-bottom: clamp(40px, 7vh, 72px);
+	}
+	.top .head {
+		margin-top: 22px;
+	}
+	.top .lede {
+		margin-top: 0;
+	}
+	.cols {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
+		gap: clamp(32px, 6vw, 96px);
+		align-items: start;
+	}
+
+	.ledger {
+		border-top: 1px solid var(--rule-ink);
+	}
+	.ledger li {
+		display: grid;
+		grid-template-columns: 56px 1fr;
+		gap: 8px;
+		padding: 20px 0 21px;
+		border-bottom: 1px solid var(--rule);
+	}
+	.ledger__n {
+		padding-top: 6px;
+		font-family: var(--mono);
+		font-size: 12px;
+		font-weight: 500;
+		color: var(--cobalt);
+	}
+	.ledger h3 {
+		font-family: var(--serif);
+		font-size: clamp(22px, 2vw, 28px);
+		font-weight: 400;
+		letter-spacing: -0.02em;
+		line-height: 1.15;
+	}
+	.ledger p {
+		margin-top: 5px;
+		max-width: 50ch;
+		font-size: 15.5px;
+		line-height: 1.5;
+		color: var(--ink-2);
+	}
+
+	.object {
+		min-width: 0;
+		justify-self: end;
+		width: 100%;
+	}
+	.row {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 16px;
+	}
+	.said {
+		margin-top: 24px;
+		padding-top: 16px;
+		border-top: 1px solid var(--rule);
+	}
+	.said__hi {
+		margin-top: 8px;
+		font-size: 19px;
+		line-height: 1.5;
+	}
+	.said__en {
+		margin-top: 2px;
+		font-size: 13.5px;
+		color: var(--ink-3);
+	}
+	.tone {
+		margin-top: 12px;
+		display: flex;
+		align-items: baseline;
+		gap: 12px;
+		font-size: 13px;
+	}
+	.tone__swap {
+		position: relative;
+		display: inline-block;
+		min-width: 6em;
+		height: 1.3em;
+	}
+	.tone__swap b {
+		position: absolute;
+		left: 0;
+		font-family: var(--mono);
+		font-size: 12.5px;
+		font-weight: 500;
+		transition: opacity 0.6s var(--ease-out);
+	}
+	.tone__to {
+		opacity: 0;
+		color: var(--cobalt);
+	}
+	/* the tone settles once the reply has gone out */
+	:global(.js) [data-story].is-in .tone__from {
+		opacity: 0;
+		transition-delay: 1.9s;
+	}
+	:global(.js) [data-story].is-in .tone__to {
+		opacity: 1;
+		transition-delay: 1.9s;
+	}
+	:global(html:not(.js)) .tone__from {
+		opacity: 0;
+	}
+	:global(html:not(.js)) .tone__to {
+		opacity: 1;
+	}
+
+	.copilot {
+		margin-top: 18px;
+		padding: 14px 16px 14px 18px;
+		background: var(--cobalt-soft);
+		border-left: 3px solid var(--cobalt);
+	}
+	.copilot__label {
+		margin-bottom: 6px;
+		color: var(--cobalt-deep);
+	}
+	.copilot__src {
+		margin-top: 10px;
+		font-family: var(--mono);
+		font-size: 11px;
+		color: var(--cobalt-deep);
+		opacity: 0.7;
+	}
+	.done {
+		display: inline-flex;
+		align-items: center;
+		gap: 9px;
+		color: var(--ink-2);
+	}
+
+	@media (max-width: 960px) {
+		.top,
+		.cols {
+			grid-template-columns: 1fr;
+		}
+		.object {
+			justify-self: start;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.tone__from {
+			opacity: 0 !important;
+		}
+		.tone__to {
+			opacity: 1 !important;
+		}
+	}
+</style>

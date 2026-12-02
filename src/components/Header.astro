@@ -1,0 +1,307 @@
+---
+interface Props {
+	tone?: 'paper' | 'ink' | 'cobalt';
+}
+const { tone = 'paper' } = Astro.props;
+
+const links = [
+	{ label: 'Capabilities', href: '/#platform' },
+	{ label: 'How it works', href: '/#how-it-works' },
+	{ label: 'Pricing', href: '/#pricing' },
+	{ label: 'Results', href: '/#metrics' },
+	{ label: 'About', href: '/about' },
+];
+
+// Seven dots on one line. Six are people; the middle one is the AI, in cobalt.
+const dots = Array.from({ length: 7 }, (_, i) => ({ cx: 3 + i * 4.5, ai: i === 3 }));
+---
+
+<header class="hdr" data-header data-tone={tone}>
+	<div class="hdr__bar">
+		<a class="brand" href="/" aria-label="SevenLinks, home">
+			<svg class="brand__mark" viewBox="0 0 30 8" width="34" height="9" aria-hidden="true">
+				<line x1="3" y1="4" x2="27" y2="4" class="mark-line" />
+				{dots.map((d) => <circle cx={d.cx} cy="4" r={d.ai ? 2.6 : 1.9} class={d.ai ? 'mark-ai' : 'mark-human'} />)}
+			</svg>
+			<span class="brand__name">SevenLinks</span>
+		</a>
+
+		<nav class="hdr__links" aria-label="Primary">
+			{links.map((l) => <a href={l.href}>{l.label}</a>)}
+		</nav>
+
+		<a class="hdr__cta" href="mailto:jaffer@sevenlinks.ai">Request a demo</a>
+
+		<button class="hdr__burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="sheet-menu" data-burger>
+			<span></span><span></span>
+		</button>
+	</div>
+
+	<div class="hdr__sheet" id="sheet-menu" data-sheet hidden>
+		{links.map((l) => <a href={l.href}>{l.label}</a>)}
+		<a class="hdr__sheet-cta" href="mailto:jaffer@sevenlinks.ai">Request a demo</a>
+	</div>
+</header>
+
+<style>
+	.hdr {
+		position: fixed;
+		inset: 0 0 auto 0;
+		z-index: 60;
+		height: var(--hdr);
+		color: var(--ink);
+		transition:
+			background-color 0.3s var(--ease-out),
+			box-shadow 0.3s var(--ease-out),
+			color 0.3s var(--ease-out);
+	}
+	.hdr[data-tone='ink'],
+	.hdr[data-tone='cobalt'] {
+		color: var(--cream);
+	}
+	/* after 24px of scroll the bar takes the colour of the band under it, with a hairline */
+	.hdr.is-scrolled {
+		background: rgba(242, 237, 227, 0.9);
+		-webkit-backdrop-filter: blur(14px);
+		backdrop-filter: blur(14px);
+		box-shadow: 0 1px 0 var(--rule-ink);
+	}
+	.hdr.is-scrolled[data-tone='ink'] {
+		background: rgba(21, 18, 14, 0.92);
+		box-shadow: 0 1px 0 var(--rule-on-ink);
+	}
+	.hdr.is-scrolled[data-tone='cobalt'] {
+		background: rgba(42, 63, 240, 0.94);
+		box-shadow: 0 1px 0 rgba(246, 241, 231, 0.25);
+	}
+	.hdr__bar {
+		height: var(--hdr);
+		max-width: var(--max);
+		margin: 0 auto;
+		padding: 0 var(--gutter);
+		display: flex;
+		align-items: center;
+		gap: 24px;
+	}
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 12px;
+		min-height: 44px;
+	}
+	.brand__name {
+		font-family: var(--serif);
+		font-weight: 500;
+		font-size: 25px;
+		letter-spacing: -0.03em;
+		line-height: 1;
+	}
+	.mark-line {
+		stroke: currentColor;
+		stroke-width: 0.5;
+		opacity: 0.55;
+	}
+	.mark-human {
+		fill: currentColor;
+	}
+	.mark-ai {
+		fill: var(--cobalt);
+		transition: fill 0.3s var(--ease-out);
+	}
+	.hdr[data-tone='ink'] .mark-ai {
+		fill: var(--cobalt-light);
+	}
+	.hdr[data-tone='cobalt'] .mark-ai {
+		fill: var(--cream);
+	}
+	.hdr__links {
+		display: flex;
+		gap: 2px;
+		margin-left: auto;
+	}
+	.hdr__links a {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		padding: 0 14px;
+		font-size: 15px;
+		font-weight: 500;
+		opacity: 0.78;
+		transition: opacity 0.2s var(--ease-out);
+	}
+	.hdr__links a::after {
+		content: '';
+		position: absolute;
+		left: 14px;
+		right: 14px;
+		bottom: 9px;
+		height: 1px;
+		background: currentColor;
+		transform: scaleX(0);
+		transform-origin: left;
+		transition: transform 0.35s var(--ease-out);
+	}
+	.hdr__links a:hover {
+		opacity: 1;
+	}
+	.hdr__links a:hover::after {
+		transform: scaleX(1);
+	}
+	/* ink on paper; cream over the dark bands */
+	.hdr__cta {
+		display: inline-flex;
+		align-items: center;
+		min-height: 42px;
+		padding: 0 20px;
+		border-radius: var(--radius);
+		background: var(--ink);
+		color: var(--cream);
+		font-size: 15px;
+		font-weight: 600;
+		transition:
+			background-color 0.2s var(--ease-out),
+			color 0.2s var(--ease-out),
+			transform 0.15s var(--ease-out);
+	}
+	.hdr[data-tone='ink'] .hdr__cta,
+	.hdr[data-tone='cobalt'] .hdr__cta {
+		background: var(--cream);
+		color: var(--ink);
+	}
+	.hdr__cta:hover {
+		background: var(--cobalt);
+		color: var(--cream);
+	}
+	.hdr__cta:active {
+		transform: scale(0.97);
+	}
+
+	.hdr__burger {
+		display: none;
+		width: 44px;
+		height: 44px;
+		margin-left: auto;
+		padding: 0;
+		background: none;
+		border: 0;
+		color: inherit;
+		cursor: pointer;
+		position: relative;
+	}
+	.hdr__burger span {
+		position: absolute;
+		left: 10px;
+		right: 10px;
+		height: 1.5px;
+		background: currentColor;
+		transition: transform 0.3s var(--ease-out);
+	}
+	.hdr__burger span:first-child {
+		top: 18px;
+	}
+	.hdr__burger span:last-child {
+		top: 25px;
+	}
+	.hdr.is-open .hdr__burger span:first-child {
+		transform: translateY(3.5px) rotate(45deg);
+	}
+	.hdr.is-open .hdr__burger span:last-child {
+		transform: translateY(-3.5px) rotate(-45deg);
+	}
+
+	.hdr__sheet {
+		position: fixed;
+		inset: var(--hdr) 0 0 0;
+		padding: 12px var(--gutter) 32px;
+		background: var(--ink);
+		color: var(--cream);
+		display: flex;
+		flex-direction: column;
+	}
+	.hdr__sheet[hidden] {
+		display: none;
+	}
+	.hdr__sheet a {
+		padding: 16px 0;
+		font-family: var(--serif);
+		font-size: 34px;
+		letter-spacing: -0.03em;
+		border-bottom: 1px solid var(--rule-on-ink);
+	}
+	.hdr__sheet .hdr__sheet-cta {
+		margin-top: 24px;
+		border: 0;
+		text-align: center;
+		padding: 16px;
+		border-radius: var(--radius);
+		background: var(--cobalt);
+		color: var(--cream);
+		font-family: var(--sans);
+		font-size: 17px;
+		font-weight: 600;
+		letter-spacing: 0;
+	}
+	.hdr.is-open {
+		color: var(--cream);
+		background: var(--ink);
+	}
+	.hdr.is-open .mark-ai {
+		fill: var(--cobalt-light);
+	}
+
+	@media (max-width: 960px) {
+		.hdr__links,
+		.hdr__cta {
+			display: none;
+		}
+		.hdr__burger {
+			display: block;
+		}
+	}
+</style>
+
+<script>
+	const header = document.querySelector<HTMLElement>('[data-header]');
+	const burger = document.querySelector<HTMLButtonElement>('[data-burger]');
+	const sheet = document.querySelector<HTMLElement>('[data-sheet]');
+
+	if (header) {
+		let queued = false;
+		const sync = () => {
+			queued = false;
+			header.classList.toggle('is-scrolled', window.scrollY > 24);
+			// the header takes the tone of whichever band is under it
+			const under = document.elementsFromPoint(window.innerWidth / 2, 40).find((el) => !header.contains(el));
+			const tone = under?.closest<HTMLElement>('[data-tone]')?.dataset.tone;
+			if (tone && header.dataset.tone !== tone && !header.classList.contains('is-open')) header.dataset.tone = tone;
+		};
+		const queue = () => {
+			if (!queued) {
+				queued = true;
+				requestAnimationFrame(sync);
+			}
+		};
+		window.addEventListener('scroll', queue, { passive: true });
+		window.addEventListener('resize', queue);
+		sync();
+
+		const close = () => {
+			header.classList.remove('is-open');
+			burger?.setAttribute('aria-expanded', 'false');
+			if (sheet) sheet.hidden = true;
+			document.documentElement.style.overflow = '';
+		};
+		burger?.addEventListener('click', () => {
+			const open = !header.classList.contains('is-open');
+			header.classList.toggle('is-open', open);
+			burger.setAttribute('aria-expanded', String(open));
+			if (sheet) sheet.hidden = !open;
+			document.documentElement.style.overflow = open ? 'hidden' : '';
+		});
+		sheet?.querySelectorAll('a').forEach((a) => a.addEventListener('click', close));
+		window.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape') close();
+		});
+	}
+</script>

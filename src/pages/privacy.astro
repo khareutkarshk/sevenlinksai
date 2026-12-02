@@ -1,0 +1,12 @@
+---
+import Doc from '../layouts/Doc.astro';
+import content from '../data/site-content.json';
+const p = content.pages.privacy;
+---
+
+<Doc
+	title={p.title}
+	description="How SevenLinks collects, uses and protects information when you contact us or engage us as a service provider."
+	updated={p.lastUpdated}
+	sections={p.sections}
+/>

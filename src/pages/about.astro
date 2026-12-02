@@ -1,0 +1,13 @@
+---
+import Doc from '../layouts/Doc.astro';
+import content from '../data/site-content.json';
+const p = content.pages.about;
+---
+
+<Doc
+	title={p.title}
+	description="SevenLinks is a contact center partner built on a simple premise: outcomes matter more than headcount. Based in Mumbai."
+	intro={p.intro}
+	sections={p.sections}
+	closing={p.closing}
+/>

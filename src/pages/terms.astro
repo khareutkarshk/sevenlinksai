@@ -1,0 +1,12 @@
+---
+import Doc from '../layouts/Doc.astro';
+import content from '../data/site-content.json';
+const p = content.pages.terms;
+---
+
+<Doc
+	title={p.title}
+	description="The terms that govern use of the SevenLinks website and its contact center services."
+	updated={p.lastUpdated}
+	sections={p.sections}
+/>

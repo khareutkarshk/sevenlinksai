@@ -1,0 +1,109 @@
+---
+// The live figures from sevenlinks.ai, set large in cream on cobalt. Nothing here is invented.
+const figures = [
+	{ count: 4.8, decimals: 1, unit: '/5', label: 'Average CSAT score' },
+	{ count: 91, decimals: 0, unit: '%', label: 'First-contact resolution' },
+	{ count: 2, decimals: 0, unit: 'M+', label: 'Interactions handled' },
+	{ count: 40, decimals: 0, unit: '%', label: 'Faster handle time with AI' },
+];
+---
+
+<section class="band band--cobalt" id="metrics" data-tone="cobalt">
+	<div class="wrap">
+		<div class="top">
+			<div>
+				<p class="label">Results</p>
+				<h2 class="head">What the dashboard<br /><i>shows every client.</i></h2>
+			</div>
+			<p class="lede">Satisfaction, resolution and business impact, not just how many calls were taken.</p>
+		</div>
+
+		<dl class="figures" data-story>
+			{
+				figures.map((f, n) => (
+					<div class="figure" data-s style={`--i: ${n * 0.6}`}>
+						<dd>
+							<span data-count={f.count} data-decimals={f.decimals}>
+								{f.count.toFixed(f.decimals)}
+							</span>
+							<small>{f.unit}</small>
+						</dd>
+						<dt>{f.label}</dt>
+					</div>
+				))
+			}
+		</dl>
+	</div>
+</section>
+
+<style>
+	.top {
+		display: grid;
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		gap: clamp(24px, 5vw, 80px);
+		align-items: end;
+		margin-bottom: clamp(48px, 9vh, 96px);
+	}
+	.top .head {
+		margin-top: 22px;
+	}
+	.top .lede {
+		margin-top: 0;
+	}
+
+	.figures {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+		border-top: 1px solid rgba(246, 241, 231, 0.5);
+	}
+	.figure {
+		display: flex;
+		flex-direction: column;
+		padding: 28px 0 6px;
+	}
+	.figure + .figure {
+		padding-left: clamp(18px, 2.6vw, 40px);
+		border-left: 1px solid rgba(246, 241, 231, 0.28);
+	}
+	.figure dd {
+		order: 1;
+		font-family: var(--serif);
+		font-size: clamp(54px, 7.4vw, 112px);
+		font-weight: 400;
+		line-height: 0.95;
+		letter-spacing: -0.045em;
+		font-variant-numeric: tabular-nums;
+		color: var(--cream);
+	}
+	.figure small {
+		margin-left: 0.06em;
+		font-size: 0.42em;
+		font-style: italic;
+		letter-spacing: -0.02em;
+		opacity: 0.78;
+	}
+	.figure dt {
+		order: 2;
+		margin-top: 16px;
+		max-width: 16ch;
+		font-size: 15.5px;
+		line-height: 1.4;
+		color: rgba(246, 241, 231, 0.84);
+	}
+
+	@media (max-width: 960px) {
+		.top {
+			grid-template-columns: 1fr;
+		}
+	}
+	@media (max-width: 760px) {
+		.figures {
+			grid-template-columns: repeat(2, 1fr);
+			row-gap: 28px;
+		}
+		.figure:nth-child(3) {
+			padding-left: 0;
+			border-left: 0;
+		}
+	}
+</style>
