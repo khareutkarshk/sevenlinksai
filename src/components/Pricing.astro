@@ -75,24 +75,28 @@ const plans = [
 	.plans {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		border-top: 1px solid var(--rule-ink);
-		border-bottom: 1px solid var(--rule-ink);
+		gap: clamp(16px, 2vw, 28px);
 	}
 	.plan {
-		padding: clamp(28px, 3.4vw, 52px) clamp(0px, 3vw, 48px) clamp(28px, 3.4vw, 52px) 0;
+		padding: clamp(28px, 3.4vw, 52px);
 		display: flex;
 		flex-direction: column;
+		border-radius: 32px;
+		background: #fff;
+		box-shadow: var(--shadow-card);
 	}
+	/* the second plan floats in a gentle wash of sky */
 	.plan + .plan {
-		padding-left: clamp(24px, 3.4vw, 52px);
-		padding-right: 0;
-		border-left: 1px solid var(--rule-ink);
+		background: linear-gradient(165deg, #ffffff 0%, #e6f0ff 100%);
+		box-shadow:
+			inset 0 0 0 1px rgba(34, 121, 238, 0.14),
+			var(--shadow-card);
 	}
 	.plan__name {
-		font-family: var(--serif);
+		font-family: var(--display);
 		font-size: clamp(32px, 3.4vw, 50px);
-		font-weight: 400;
-		letter-spacing: -0.03em;
+		font-weight: 500;
+		letter-spacing: -0.025em;
 		line-height: 1.05;
 	}
 	.plan__line {
@@ -106,6 +110,10 @@ const plans = [
 		margin: 30px 0 34px;
 		border-top: 1px solid var(--rule);
 	}
+	.plan + .plan .plan__rows,
+	.plan + .plan .plan__rows li {
+		border-color: rgba(34, 121, 238, 0.14);
+	}
 	.plan__rows li {
 		position: relative;
 		padding: 13px 0 13px 22px;
@@ -117,9 +125,11 @@ const plans = [
 		position: absolute;
 		left: 0;
 		top: 21px;
-		width: 7px;
-		height: 7px;
-		background: var(--cobalt);
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--azure);
+		box-shadow: 0 0 0 3px rgba(34, 121, 238, 0.15);
 	}
 	.plan .btn {
 		margin-top: auto;
@@ -135,14 +145,8 @@ const plans = [
 		.plans {
 			grid-template-columns: 1fr;
 		}
-		.plan,
-		.plan + .plan {
-			padding-left: 0;
-			padding-right: 0;
-		}
-		.plan + .plan {
-			border-left: 0;
-			border-top: 1px solid var(--rule-ink);
+		.plan {
+			border-radius: 26px;
 		}
 	}
 </style>

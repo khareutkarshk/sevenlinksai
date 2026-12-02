@@ -15,7 +15,7 @@ const links = Array.from({ length: 7 }, (_, i) => ({ x: 20 + i * 190, ai: i === 
 					<a class="btn btn--primary" href="mailto:jaffer@sevenlinks.ai">
 						Get a proposal
 						<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"
-							><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"></path></svg
+							><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg
 						>
 					</a>
 					<a class="link" href="mailto:jaffer@sevenlinks.ai">Talk to sales</a>
@@ -45,7 +45,7 @@ const links = Array.from({ length: 7 }, (_, i) => ({ x: 20 + i * 190, ai: i === 
 		font-size: clamp(54px, 9.4vw, 148px);
 		line-height: 0.94;
 		letter-spacing: -0.04em;
-		color: var(--cream);
+		color: var(--snow);
 	}
 	.side {
 		padding-bottom: 12px;
@@ -62,7 +62,7 @@ const links = Array.from({ length: 7 }, (_, i) => ({ x: 20 + i * 190, ai: i === 
 		gap: 14px 28px;
 	}
 	.actions .link {
-		color: var(--cream);
+		color: var(--snow);
 	}
 
 	.chain {
@@ -75,16 +75,18 @@ const links = Array.from({ length: 7 }, (_, i) => ({ x: 20 + i * 190, ai: i === 
 	.chain__line {
 		fill: none;
 		stroke: var(--on-ink-3);
-		stroke-width: 1;
+		stroke-width: 1.5;
+		stroke-linecap: round;
 		vector-effect: non-scaling-stroke;
 		stroke-dasharray: 1;
 		stroke-dashoffset: 0;
 	}
 	.chain__dot {
-		fill: var(--cream);
+		fill: var(--snow);
 	}
 	.chain__dot--ai {
-		fill: var(--cobalt-light);
+		fill: var(--aqua);
+		filter: drop-shadow(0 0 8px rgba(111, 211, 230, 0.7));
 	}
 	:global(.js) .close .chain__line {
 		stroke-dashoffset: 1;

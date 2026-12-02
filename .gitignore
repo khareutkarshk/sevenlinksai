@@ -22,3 +22,8 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# installed AI agent skills and their lockfile (local tooling, not part of the site)
+.agents/
+.claude/
+skills-lock.json

@@ -53,18 +53,59 @@ void main(){
   vec2 uv = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
   vec2 par = uPointer * 0.02;
 
-  // bone paper (#f2ede3), with a faint tooth so it never reads as a flat fill
-  vec3 PAPER = vec3(0.888, 0.847, 0.768);
-  vec3 col = PAPER;
-  float tooth = fbm(uv * 2.4 + vec2(uTime * 0.004, 0.0));
-  col *= 0.972 + 0.056 * tooth;
+  // sky: pale at the top, a deeper blue at the foot
+  vec2 st = gl_FragCoord.xy / uRes;
+  float t = uTime * 0.05;
+  vec3 TOP = vec3(0.933, 0.965, 1.000);   // #eef6ff
+  vec3 BOT = vec3(0.812, 0.886, 0.973);   // #cfe2f8
+  vec3 col = mix(BOT, TOP, smoothstep(0.0, 1.0, st.y));
+  col = mix(col, vec3(1.0), exp(-dot(st - vec2(0.0, 1.0), st - vec2(0.0, 1.0)) * 2.6) * 0.55);
 
-  // a soft contact shadow under the orb, as if lit from the upper left
+  // the sky deepens toward the right, so the orb has a richer blue to sit in
+  col = mix(col, vec3(0.34, 0.57, 0.93), smoothstep(0.30, 1.05, st.x) * 0.62);
+
+  // light gathered round the orb
+  vec2 b = uv - uFocus - par * 0.4;
+  float r = length(b) / uOrbR;
+  col = mix(col, vec3(0.58, 0.80, 0.99), exp(-r * r / 2.6) * 0.36);
+  col = mix(col, vec3(0.62, 0.82, 0.99), exp(-r * r / 0.9) * 0.10);
+
+  // aurora: slow silk ribbons of aqua, azure and lilac drifting behind the orb.
+  // They fade out toward the left so the words stay on quiet sky.
+  vec2 wp = vec2(fbm(uv * 0.9 + vec2(t, 0.0)), fbm(uv * 0.9 + vec2(4.2, -t))) - 0.5;
+  float away = smoothstep(uFocus.x - 0.95, uFocus.x - 0.05, uv.x);
+  for (int i = 0; i < 3; i++) {
+    float k = float(i);
+    float y = uFocus.y + 0.30 - 0.24 * k + 0.17 * sin(uv.x * 1.6 + t * 3.0 + k * 1.9 + wp.x * 3.2) + wp.y * 0.55;
+    float d = uv.y - y;
+    float band = exp(-d * d * (30.0 - 7.0 * k));
+    vec3 rc = k < 0.5 ? vec3(0.42, 0.86, 0.96) : (k < 1.5 ? vec3(0.30, 0.58, 0.98) : vec3(0.70, 0.64, 0.99));
+    col = mix(col, rc, band * 0.36 * away);
+  }
+
+  // fog: warped noise that curls and drifts like smoke. Thin on the left so the words stay clear,
+  // thicker toward the orb, pale where it catches the light and soft azure in its folds.
+  vec2 fp = uv * 1.05 + vec2(t * 0.9, -t * 0.35);
+  vec2 q = vec2(fbm(fp), fbm(fp + vec2(5.2, 1.3)));
+  vec2 rw = vec2(fbm(fp + 3.0 * q + vec2(1.7, 9.2) + t * 1.1), fbm(fp + 3.0 * q + vec2(8.3, 2.8) - t * 0.8));
+  float f = fbm(fp + 3.2 * rw);
+  float fmask = mix(0.38, 1.0, smoothstep(uFocus.x - 1.1, uFocus.x - 0.1, uv.x));
+  fmask *= mix(0.65, 1.0, smoothstep(0.55, -0.35, uv.y));            // a little more toward the foot
+  float dens = smoothstep(0.36, 0.66, f) * fmask;
+  float lit = smoothstep(0.38, 0.78, f + 0.55 * (q.y - 0.5));
+  vec3 fogCol = mix(vec3(0.27, 0.50, 0.91), vec3(0.99, 0.995, 1.0), lit);
+  fogCol = mix(fogCol, mix(vec3(0.55, 0.90, 0.96), vec3(0.74, 0.70, 0.99), rw.y), 0.22);
+  col = mix(col, fogCol, dens * 0.88);
+
+  float tooth = fbm(uv * 2.4 + vec2(uTime * 0.004, 0.0));
+  col *= 0.992 + 0.016 * tooth;
+
+  // a long, soft blue shadow under the orb, as if lit from the upper left
   vec2 c = uv - (uFocus + vec2(0.18 * uOrbR, -1.0 * uOrbR)) - par * 0.6;
   c *= vec2(1.0, 3.2);
   float sh = exp(-dot(c, c) / (uOrbR * uOrbR * 0.62));
-  col *= 1.0 - 0.30 * sh;
-  col *= mix(vec3(1.0), vec3(0.86, 0.88, 1.0), sh * 0.7);
+  col *= 1.0 - 0.22 * sh;
+  col *= mix(vec3(1.0), vec3(0.82, 0.90, 1.0), sh * 0.7);
 
   gl_FragColor = vec4(col, 1.0);
 }
@@ -185,28 +226,29 @@ void main(){
   float key = pow(dot(n, L1) * 0.5 + 0.5, 2.1);
   float bounce = pow(max(dot(n, L2), 0.0), 2.6);
 
-  vec3 deep = vec3(0.004, 0.006, 0.070);          // ink-blue shadow
-  vec3 mid  = vec3(0.023, 0.050, 0.871);          // cobalt, #2a3ff0
-  vec3 lite = vec3(0.300, 0.380, 1.000);          // light cobalt
-  vec3 col = mix(deep, mid, smoothstep(0.02, 0.62, key));
-  col = mix(col, lite, smoothstep(0.66, 1.0, key) * 0.5);
-  col += vec3(0.90, 0.78, 0.60) * bounce * 0.42;   // warm paper light on the shadow side
+  vec3 deep = vec3(0.040, 0.140, 0.560);          // deep water, #1b44b0
+  vec3 mid  = vec3(0.100, 0.370, 0.940);          // azure, #3c7df6
+  vec3 lite = vec3(0.690, 0.850, 1.000);          // sky light
+  vec3 aqua = vec3(0.440, 0.840, 0.920);          // a trace of lagoon
+  vec3 col = mix(deep, mid, smoothstep(0.02, 0.5, key));
+  col = mix(col, lite, smoothstep(0.72, 1.0, key) * 0.62);
+  col += aqua * bounce * 0.30;                     // cool light bounced up from the sky
 
-  // the edge sinks toward ink, which gives the sphere weight on a light page
-  float fres = pow(1.0 - clamp(n.z, 0.0, 1.0), 2.6);
-  col = mix(col, deep, fres * 0.5);
-  col *= 0.92 + 0.16 * smoothstep(-0.12, 0.12, vH);
+  // the rim glows softly, so the sphere floats instead of sitting
+  float fres = pow(1.0 - clamp(n.z, 0.0, 1.0), 2.4);
+  col = mix(col, lite, fres * 0.46);
+  col *= 0.95 + 0.10 * smoothstep(-0.12, 0.12, vH);
 
-  // a slow drift under the skin: lighter cobalt and a trace of cream. Kept low.
+  // a slow drift under the skin: aqua and a trace of lavender. Kept low.
   float t = uTime;
   float f1 = 0.5 + 0.5 * sin(vD.x * 3.1 + sin(vD.y * 2.6 + t * 0.30) * 1.6 + t * 0.22);
   float f2 = 0.5 + 0.5 * sin(vD.y * 3.4 - vD.z * 2.2 + sin(vD.x * 2.1 - t * 0.26) * 1.4 - t * 0.18);
   float lit = smoothstep(0.1, 0.7, key);
-  col += vec3(0.06, 0.12, 0.60) * pow(f1, 2.2) * (0.04 + 0.16 * lit);
-  col += vec3(0.80, 0.64, 0.46) * pow(f2, 3.0) * (0.02 + 0.06 * lit);
+  col += aqua * pow(f1, 2.2) * (0.03 + 0.12 * lit);
+  col += vec3(0.62, 0.58, 0.98) * pow(f2, 3.0) * (0.03 + 0.10 * lit);
 
   col += (hash(gl_FragCoord.xy) - 0.5) * 0.02;
-  gl_FragColor = vec4(min(col, vec3(0.95)), 1.0);
+  gl_FragColor = vec4(min(col, vec3(0.97)), 1.0);
 }
 `;
 
@@ -216,9 +258,9 @@ varying vec2 vUv;
 void main(){
   vec2 q = vUv - 0.5;
   float r = length(q) * 2.0;
-  vec3 cool = vec3(0.16, 0.42, 1.0);
-  vec3 warm = vec3(1.0, 0.42, 0.10);
-  // blue at the heart, saffron drifting off to the lower right
+  vec3 cool = vec3(0.30, 0.60, 1.0);
+  vec3 warm = vec3(0.35, 0.85, 0.92);
+  // blue at the heart, lagoon drifting off to the lower right
   float g = exp(-r * r * 3.6) * 0.10;
   float w = exp(-dot(q - vec2(0.12, -0.10), q - vec2(0.12, -0.10)) * 34.0) * 0.07;
   gl_FragColor = vec4(cool * g + warm * w, g + w);
@@ -249,7 +291,7 @@ void main(){
   float d = length(gl_PointCoord - 0.5);
   if (d > 0.5) discard;
   float a = smoothstep(0.5, 0.0, d) * vA;
-  gl_FragColor = vec4(vec3(0.7, 0.8, 1.0) * a, a);
+  gl_FragColor = vec4(vec3(0.55, 0.72, 1.0) * a, a);
 }
 `;
 
@@ -286,7 +328,7 @@ export function mountHeroScene({ hero, canvas, stage, reduceMotion }: Options) {
 	}
 	const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
 	renderer.setPixelRatio(dpr);
-	renderer.toneMapping = THREE.NoToneMapping; // the paper has to stay exactly paper
+	renderer.toneMapping = THREE.NoToneMapping; // the sky has to stay exactly the sky
 
 	const scene = new THREE.Scene();
 	const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 80);

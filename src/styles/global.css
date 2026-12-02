@@ -1,56 +1,17 @@
 /*
-  SevenLinks: ink and paper.
+  SevenLinks: sky and deep water.
 
   A human team with an AI beside every agent, so the page is a duet.
-    · Human voice: Sentient, a warm serif, in ink on bone paper.
-    · AI voice:    cobalt, set in italic (headlines) or JetBrains Mono (what the AI says).
-  Everything else is a printed ledger: full-width bands split by hairline rules, square corners,
-  mono labels, one electric cobalt. No navy, no orange, no rounded stages.
+    · Human voice: General Sans, in deep-water navy.
+    · AI voice:    azure (headlines) or a soft azure bubble (what the AI says).
+  Everything else is calm: misty sky paper, rounded white sheets with long soft shadows, and bands
+  stacked as clean full-width bands. No cream, no hairline ledger, no hard corners.
 */
 @font-face {
-	font-family: 'Sentient';
-	src: url('/fonts/sentient-400.woff2') format('woff2');
-	font-weight: 400;
+	font-family: 'General Sans';
+	src: url('/fonts/general-sans.woff2') format('woff2');
+	font-weight: 200 700;
 	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Sentient';
-	src: url('/fonts/sentient-500.woff2') format('woff2');
-	font-weight: 500;
-	font-style: normal;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Sentient';
-	src: url('/fonts/sentient-400-italic.woff2') format('woff2');
-	font-weight: 400;
-	font-style: italic;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Sentient';
-	src: url('/fonts/sentient-500-italic.woff2') format('woff2');
-	font-weight: 500;
-	font-style: italic;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Switzer';
-	src: url('/fonts/switzer-400.woff2') format('woff2');
-	font-weight: 400;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Switzer';
-	src: url('/fonts/switzer-500.woff2') format('woff2');
-	font-weight: 500;
-	font-display: swap;
-}
-@font-face {
-	font-family: 'Switzer';
-	src: url('/fonts/switzer-600.woff2') format('woff2');
-	font-weight: 600;
 	font-display: swap;
 }
 @font-face {
@@ -68,38 +29,48 @@
 }
 
 :root {
-	/* paper */
-	--paper: #f2ede3;
-	--paper-2: #e9e2d3;
-	--paper-3: #fbf8f1;
-	/* ink */
-	--ink: #15120e;
-	--ink-2: #4b463b;
-	--ink-3: #857e6e;
-	--cream: #f6f1e7;
-	--on-ink-2: #bdb6a6;
-	--on-ink-3: #8a8374;
-	/* cobalt: the AI's voice */
-	--cobalt: #2a3ff0;
-	--cobalt-deep: #1b2bc2;
-	--cobalt-soft: #dde1ff;
-	--cobalt-light: #9aa8ff;
+	/* sky: the light bands */
+	--paper: #eef4fc;
+	--paper-2: #f8fbff;
+	--paper-3: #ffffff;
+	/* deep water: ink and the dark bands */
+	--ink: #0c2240;
+	--ink-2: #44597a;
+	--ink-3: #5d7393;
+	--snow: #f7faff;
+	--on-ink-2: #b9cbe6;
+	--on-ink-3: #8ea6c9;
+	/* azure: the AI's voice, and the action */
+	--azure: #2279ee;
+	--azure-deep: #1459c8;
+	--azure-soft: #e1eeff;
+	--azure-light: #9acbff;
+	--aqua: #6fd3e6;
 
-	--rule: rgba(21, 18, 14, 0.16);
-	--rule-ink: rgba(21, 18, 14, 0.9);
-	--rule-on-ink: rgba(246, 241, 231, 0.16);
+	--deep: linear-gradient(165deg, #0b2347 0%, #0f3166 58%, #164a85 100%);
+	--lagoon: linear-gradient(160deg, #1f68e0 0%, #2f8bf0 56%, #55b2f0 100%);
 
-	--serif: 'Sentient', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-	--sans: 'Switzer', 'VI Indic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--rule: rgba(12, 34, 64, 0.1);
+	--rule-strong: rgba(12, 34, 64, 0.16);
+	--rule-on-ink: rgba(247, 250, 255, 0.16);
+
+	--shadow-sheet:
+		0 1px 2px rgba(12, 34, 64, 0.04), 0 10px 24px -10px rgba(20, 89, 200, 0.16), 0 36px 80px -28px rgba(20, 89, 200, 0.3);
+	--shadow-card: 0 1px 2px rgba(12, 34, 64, 0.04), 0 18px 48px -24px rgba(20, 89, 200, 0.28);
+
+	--display: 'General Sans', 'VI Indic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--sans: 'General Sans', 'VI Indic', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
 	--mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
 	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 	--ease-soft: cubic-bezier(0.32, 0.72, 0, 1);
 
 	--gutter: clamp(20px, 4vw, 56px);
-	--max: 1344px;
-	--hdr: 68px;
-	--radius: 4px;
+	/* the page grows with big screens instead of floating in the middle of them */
+	--max: clamp(1344px, 74vw, 2100px);
+	--hdr: 76px;
+	--radius: 14px;
+	--radius-lg: 24px;
 }
 
 *,
@@ -120,7 +91,7 @@ body {
 	min-height: 100svh;
 	background: var(--paper);
 	font-family: var(--sans);
-	font-size: 16px;
+	font-size: clamp(16px, 0.95vw, 22px);
 	line-height: 1.5;
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
@@ -150,14 +121,14 @@ a {
 }
 
 ::selection {
-	background: var(--cobalt);
-	color: var(--cream);
+	background: var(--azure);
+	color: #fff;
 }
 
 :focus-visible {
-	outline: 2px solid var(--cobalt);
+	outline: 2px solid var(--azure);
 	outline-offset: 3px;
-	border-radius: 2px;
+	border-radius: 8px;
 }
 
 .sr-only {
@@ -178,8 +149,8 @@ a {
 	top: -60px;
 	z-index: 100;
 	padding: 10px 16px;
-	background: var(--cobalt);
-	color: var(--cream);
+	background: var(--azure);
+	color: #fff;
 	font-weight: 600;
 	border-radius: var(--radius);
 	transition: top 0.2s var(--ease-out);
@@ -191,10 +162,10 @@ a {
 /* ------------------------------------------------------------------ bands */
 
 .band {
+	--r: 0px;
 	position: relative;
 	isolation: isolate;
 	padding: clamp(72px, 12vh, 136px) var(--gutter);
-	border-top: 1px solid var(--rule-ink);
 }
 .band--paper {
 	background: var(--paper);
@@ -203,14 +174,16 @@ a {
 	background: var(--paper-2);
 }
 .band--ink {
-	background: var(--ink);
-	color: var(--cream);
-	border-top-color: var(--ink);
+	background:
+		radial-gradient(60% 70% at 88% 0%, rgba(92, 170, 255, 0.24), transparent 62%),
+		radial-gradient(50% 60% at 0% 100%, rgba(111, 211, 230, 0.12), transparent 60%), var(--deep);
+	color: var(--snow);
 }
-.band--cobalt {
-	background: var(--cobalt);
-	color: var(--cream);
-	border-top-color: var(--ink);
+.band--azure {
+	background:
+		radial-gradient(50% 60% at 92% 8%, rgba(255, 255, 255, 0.22), transparent 60%),
+		radial-gradient(40% 50% at 6% 100%, rgba(111, 211, 230, 0.28), transparent 62%), var(--lagoon);
+	color: #fff;
 }
 
 .wrap {
@@ -219,73 +192,79 @@ a {
 	margin-inline: auto;
 }
 
-/* a mono label with one small cobalt square: the first link of the chain */
+/* a quiet label with one small round dot: the first link of the chain */
 .label {
 	display: inline-flex;
 	align-items: center;
 	gap: 10px;
-	font-family: var(--mono);
-	font-size: 12px;
-	font-weight: 500;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: var(--ink-3);
+	font-size: 14px;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+	color: var(--azure-deep);
 }
 .label::before {
 	content: '';
-	width: 7px;
-	height: 7px;
-	background: var(--cobalt);
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--azure);
+	box-shadow: 0 0 0 4px rgba(34, 121, 238, 0.16);
 	flex: none;
 }
 .band--ink .label {
-	color: var(--on-ink-3);
+	color: var(--azure-light);
 }
 .band--ink .label::before {
-	background: var(--cobalt-light);
+	background: var(--aqua);
+	box-shadow: 0 0 0 4px rgba(111, 211, 230, 0.2);
 }
-.band--cobalt .label {
-	color: rgba(246, 241, 231, 0.75);
+.band--azure .label {
+	color: rgba(255, 255, 255, 0.86);
 }
-.band--cobalt .label::before {
-	background: var(--cream);
+.band--azure .label::before {
+	background: #fff;
+	box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.24);
 }
 
 /* ------------------------------------------------------------------ type: five sizes */
 
-/* head: the duet. Line one in ink roman, line two in cobalt italic. */
+/* head: the duet. Line one in navy roman, line two in azure italic. */
 .head {
 	font-family: var(--serif);
-	font-size: clamp(38px, 4.7vw, 70px);
-	font-weight: 400;
-	line-height: 1;
-	letter-spacing: -0.028em;
+	font-size: clamp(38px, 4.7vw, 96px);
+	font-weight: 500;
+	line-height: 1.06;
+	letter-spacing: -0.03em;
+	word-spacing: 0.04em;
 	text-wrap: balance;
 }
 .head i,
 .head em {
-	font-style: italic;
-	color: var(--cobalt);
+	font-style: normal;
+	color: var(--azure);
+}
+.band--ink .head {
+	color: var(--snow);
 }
 .band--ink .head i {
-	color: var(--cobalt-light);
+	color: var(--azure-light);
 }
-.band--cobalt .head i {
-	color: var(--cream);
-	opacity: 0.78;
+.band--azure .head i {
+	color: #fff;
+	opacity: 0.8;
 }
 .lede {
 	margin-top: 24px;
 	max-width: 38ch;
-	font-size: clamp(18px, 1.5vw, 21px);
-	line-height: 1.5;
+	font-size: clamp(18px, 1.5vw, 28px);
+	line-height: 1.55;
 	color: var(--ink-2);
 }
 .band--ink .lede {
 	color: var(--on-ink-2);
 }
-.band--cobalt .lede {
-	color: rgba(246, 241, 231, 0.86);
+.band--azure .lede {
+	color: rgba(255, 255, 255, 0.9);
 }
 .small {
 	font-size: 14px;
@@ -300,8 +279,8 @@ a {
 	align-items: center;
 	justify-content: center;
 	gap: 12px;
-	min-height: 52px;
-	padding: 0 26px;
+	min-height: 54px;
+	padding: 0 28px;
 	border-radius: var(--radius);
 	font: inherit;
 	font-size: 16px;
@@ -310,9 +289,9 @@ a {
 	cursor: pointer;
 	border: 0;
 	transition:
-		background-color 0.2s var(--ease-out),
-		color 0.2s var(--ease-out),
-		box-shadow 0.2s var(--ease-out),
+		background-color 0.25s var(--ease-out),
+		color 0.25s var(--ease-out),
+		box-shadow 0.25s var(--ease-out),
 		transform 0.15s var(--ease-out);
 }
 .btn svg {
@@ -324,30 +303,46 @@ a {
 .btn:active {
 	transform: scale(0.98);
 }
-/* the one cobalt button: the AI's voice, and the action */
+/* the one azure button: the AI's voice, and the action */
 .btn--primary {
-	background: var(--cobalt);
-	color: var(--cream);
+	background: var(--azure);
+	color: #fff;
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.22),
+		0 10px 26px -10px rgba(34, 121, 238, 0.7);
 }
 .btn--primary:hover {
-	background: var(--cobalt-deep);
+	background: var(--azure-deep);
+	box-shadow:
+		inset 0 1px 0 rgba(255, 255, 255, 0.18),
+		0 14px 30px -10px rgba(20, 89, 200, 0.75);
 }
 .btn--quiet {
 	color: var(--ink);
-	box-shadow: inset 0 0 0 1px var(--ink);
-	background: transparent;
+	background: rgba(255, 255, 255, 0.7);
+	box-shadow: inset 0 0 0 1px var(--rule-strong);
 }
 .btn--quiet:hover {
-	background: var(--ink);
-	color: var(--cream);
+	background: #fff;
+	box-shadow:
+		inset 0 0 0 1px rgba(34, 121, 238, 0.4),
+		0 10px 24px -12px rgba(20, 89, 200, 0.4);
 }
 .band--ink .btn--quiet {
-	color: var(--cream);
-	box-shadow: inset 0 0 0 1px rgba(246, 241, 231, 0.5);
+	color: var(--snow);
+	background: rgba(255, 255, 255, 0.06);
+	box-shadow: inset 0 0 0 1px rgba(247, 250, 255, 0.3);
 }
 .band--ink .btn--quiet:hover {
-	background: var(--cream);
-	color: var(--ink);
+	background: rgba(255, 255, 255, 0.14);
+}
+.band--ink .btn--primary {
+	background: #fff;
+	color: var(--azure-deep);
+	box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.5);
+}
+.band--ink .btn--primary:hover {
+	background: var(--azure-soft);
 }
 .link {
 	font-weight: 500;
@@ -362,82 +357,74 @@ a {
 
 /* ------------------------------------------------------------------ the artefact */
 
-/* a card from the agent's screen: thin ink edge, paper white, nothing soft about it */
+/* a card from the agent's screen: white, softly lit, floating in the sky */
 .sheet {
 	width: min(100%, 560px);
-	padding: 30px;
+	padding: 32px;
 	background: var(--paper-3);
 	color: var(--ink);
-	border: 1px solid var(--rule-ink);
-	border-radius: var(--radius);
-	box-shadow: 8px 8px 0 -1px var(--paper-2), 8px 8px 0 0 var(--rule-ink);
+	border: 1px solid rgba(34, 121, 238, 0.1);
+	border-radius: var(--radius-lg);
+	box-shadow: var(--shadow-sheet);
 	font-size: 15px;
 	line-height: 1.45;
 }
 .sheet__title {
-	font-family: var(--serif);
-	font-size: 26px;
-	font-weight: 400;
-	letter-spacing: -0.02em;
+	font-family: var(--display);
+	font-size: 25px;
+	font-weight: 500;
+	letter-spacing: -0.03em;
 	line-height: 1.15;
 }
 .sheet__meta {
 	margin-top: 6px;
-	font-family: var(--mono);
-	font-size: 11.5px;
-	letter-spacing: 0.02em;
+	font-size: 13.5px;
 	color: var(--ink-3);
 }
 .sheet__label {
-	font-family: var(--mono);
-	font-size: 11px;
-	font-weight: 500;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
+	font-size: 12.5px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
 	color: var(--ink-3);
 }
 .sheet__foot {
 	margin-top: 22px;
-	padding-top: 14px;
+	padding-top: 16px;
 	border-top: 1px solid var(--rule);
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
-	font-family: var(--mono);
-	font-size: 11.5px;
+	font-size: 13px;
 	color: var(--ink-3);
 }
 .chip {
 	display: inline-flex;
 	align-items: center;
-	padding: 3px 9px;
-	border: 1px solid var(--rule-ink);
-	border-radius: 2px;
-	font-family: var(--mono);
-	font-size: 11px;
-	font-weight: 500;
-	letter-spacing: 0.04em;
-	text-transform: uppercase;
+	padding: 4px 12px;
+	border-radius: 999px;
+	background: var(--azure-soft);
+	color: var(--azure-deep);
+	font-size: 12.5px;
+	font-weight: 600;
 	white-space: nowrap;
 }
-/* what the AI says is always cobalt, and always mono */
+/* what the AI says is always azure, in a soft bubble */
 .ai {
-	font-family: var(--mono);
-	font-size: 13.5px;
+	font-size: 15px;
 	line-height: 1.55;
-	color: var(--cobalt-deep);
+	color: var(--azure-deep);
 }
-/* done: a solid ink square with a cream tick */
+/* done: a round azure tick */
 .tick {
 	display: inline-grid;
 	place-items: center;
 	flex: none;
-	width: 20px;
-	height: 20px;
-	background: var(--ink);
-	color: var(--cream);
-	border-radius: 2px;
+	width: 22px;
+	height: 22px;
+	background: linear-gradient(160deg, #4c8bf6, var(--azure-deep));
+	color: #fff;
+	border-radius: 50%;
 }
 
 /* stories play once, when about a third of the band is on screen, and then rest resolved */
@@ -457,10 +444,7 @@ a {
 
 @media (max-width: 960px) {
 	:root {
-		--hdr: 64px;
-	}
-	.band {
-		padding-block: 72px;
+		--hdr: 68px;
 	}
 }
 @media (max-width: 560px) {

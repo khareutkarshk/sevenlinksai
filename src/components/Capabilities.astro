@@ -69,7 +69,7 @@ const items = [
 						<span class="done"
 							><i class="tick"
 								><svg viewBox="0 0 16 16" width="12" height="12"
-									><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"></path></svg
+									><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg
 								></i
 							>Sent by Meera · saved to your helpdesk · 14:02 IST</span
 						>
@@ -103,27 +103,41 @@ const items = [
 	}
 
 	.ledger {
-		border-top: 1px solid var(--rule-ink);
+		display: grid;
+		gap: 4px;
 	}
 	.ledger li {
 		display: grid;
-		grid-template-columns: 56px 1fr;
+		grid-template-columns: 52px 1fr;
 		gap: 8px;
-		padding: 20px 0 21px;
-		border-bottom: 1px solid var(--rule);
+		align-items: start;
+		padding: 18px 20px 19px 14px;
+		border-radius: 20px;
+		transition:
+			background-color 0.3s var(--ease-out),
+			box-shadow 0.3s var(--ease-out);
+	}
+	.ledger li:hover {
+		background: #fff;
+		box-shadow: var(--shadow-card);
 	}
 	.ledger__n {
-		padding-top: 6px;
-		font-family: var(--mono);
-		font-size: 12px;
-		font-weight: 500;
-		color: var(--cobalt);
+		display: grid;
+		place-items: center;
+		width: 34px;
+		height: 34px;
+		margin-top: 1px;
+		border-radius: 50%;
+		background: var(--azure-soft);
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--azure-deep);
 	}
 	.ledger h3 {
-		font-family: var(--serif);
+		font-family: var(--display);
 		font-size: clamp(22px, 2vw, 28px);
-		font-weight: 400;
-		letter-spacing: -0.02em;
+		font-weight: 500;
+		letter-spacing: -0.025em;
 		line-height: 1.15;
 	}
 	.ledger p {
@@ -147,7 +161,7 @@ const items = [
 	}
 	.said {
 		margin-top: 24px;
-		padding-top: 16px;
+		padding-top: 18px;
 		border-top: 1px solid var(--rule);
 	}
 	.said__hi {
@@ -176,14 +190,13 @@ const items = [
 	.tone__swap b {
 		position: absolute;
 		left: 0;
-		font-family: var(--mono);
-		font-size: 12.5px;
-		font-weight: 500;
+		font-size: 13px;
+		font-weight: 600;
 		transition: opacity 0.6s var(--ease-out);
 	}
 	.tone__to {
 		opacity: 0;
-		color: var(--cobalt);
+		color: var(--azure);
 	}
 	/* the tone settles once the reply has gone out */
 	:global(.js) [data-story].is-in .tone__from {
@@ -203,20 +216,19 @@ const items = [
 
 	.copilot {
 		margin-top: 18px;
-		padding: 14px 16px 14px 18px;
-		background: var(--cobalt-soft);
-		border-left: 3px solid var(--cobalt);
+		padding: 16px 18px;
+		border-radius: 18px 18px 18px 6px;
+		background: linear-gradient(160deg, #e8f0ff, #dcecfd);
 	}
 	.copilot__label {
 		margin-bottom: 6px;
-		color: var(--cobalt-deep);
+		color: var(--azure-deep);
 	}
 	.copilot__src {
 		margin-top: 10px;
-		font-family: var(--mono);
-		font-size: 11px;
-		color: var(--cobalt-deep);
-		opacity: 0.7;
+		font-size: 12.5px;
+		color: var(--azure-deep);
+		opacity: 0.72;
 	}
 	.done {
 		display: inline-flex;

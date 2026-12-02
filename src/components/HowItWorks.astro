@@ -32,7 +32,7 @@ const steps = [
 		<div class="record" data-s style="--i: 4.6">
 			<span class="tick"
 				><svg viewBox="0 0 16 16" width="12" height="12"
-					><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square"></path></svg
+					><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg
 				></span
 			>
 			<span class="record__text">GM-48213 · Resolved on first contact · CSAT 5 of 5 · saved to your helpdesk and CRM · 14:02 IST</span>
@@ -44,20 +44,22 @@ const steps = [
 <style>
 	.head {
 		margin-top: 22px;
-		color: var(--cream);
+		color: var(--snow);
 	}
 
 	/* the thread: one line that runs through all four steps */
 	.line {
 		position: relative;
-		height: 1px;
+		height: 2px;
 		margin-top: clamp(56px, 10vh, 104px);
+		border-radius: 2px;
 		background: var(--rule-on-ink);
 	}
 	.line__run {
 		position: absolute;
 		inset: 0;
-		background: var(--cobalt-light);
+		border-radius: 2px;
+		background: linear-gradient(90deg, var(--azure-light), var(--aqua));
 		transform-origin: left;
 	}
 	:global(.js) .line__run {
@@ -75,35 +77,39 @@ const steps = [
 	}
 	.steps li {
 		position: relative;
-		padding-top: 34px;
+		margin-top: 26px;
+		padding: 28px 26px 30px;
+		border-radius: 24px;
+		background: linear-gradient(170deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
+		box-shadow: inset 0 0 0 1px rgba(247, 250, 255, 0.1);
 	}
 	/* each step ties a knot onto the thread */
 	.node {
 		position: absolute;
-		top: -4px;
-		left: 0;
-		width: 7px;
-		height: 7px;
-		background: var(--cobalt-light);
-		margin-top: -1px;
+		top: -31px;
+		left: 26px;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background: var(--aqua);
+		box-shadow: 0 0 0 5px rgba(111, 211, 230, 0.2);
 	}
 	.steps__n {
-		font-family: var(--mono);
-		font-size: 12px;
-		font-weight: 500;
-		color: var(--cobalt-light);
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--azure-light);
 	}
 	.steps h3 {
 		margin-top: 14px;
-		font-family: var(--serif);
+		font-family: var(--display);
 		font-size: clamp(26px, 2.5vw, 36px);
-		font-weight: 400;
+		font-weight: 500;
 		letter-spacing: -0.025em;
 		line-height: 1.08;
-		color: var(--cream);
+		color: var(--snow);
 	}
 	.steps p {
-		margin-top: 14px;
+		margin-top: 12px;
 		max-width: 30ch;
 		font-size: 15.5px;
 		line-height: 1.55;
@@ -115,15 +121,16 @@ const steps = [
 		display: flex;
 		align-items: center;
 		gap: 14px;
-		padding: 16px 18px;
-		border: 1px solid var(--rule-on-ink);
-		font-family: var(--mono);
-		font-size: 12.5px;
+		padding: 16px 22px;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.07);
+		box-shadow: inset 0 0 0 1px var(--rule-on-ink);
+		font-size: 14px;
 		line-height: 1.5;
 		color: var(--on-ink-2);
 	}
 	.record .tick {
-		background: var(--cobalt-light);
+		background: linear-gradient(160deg, var(--aqua), #4fa8e8);
 		color: var(--ink);
 	}
 	.record__text {
@@ -146,6 +153,7 @@ const steps = [
 		.record {
 			align-items: flex-start;
 			flex-wrap: wrap;
+			border-radius: 24px;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {

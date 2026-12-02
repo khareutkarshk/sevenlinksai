@@ -1,6 +1,6 @@
 ---
 interface Props {
-	tone?: 'paper' | 'ink' | 'cobalt';
+	tone?: 'paper' | 'ink' | 'azure';
 }
 const { tone = 'paper' } = Astro.props;
 
@@ -50,38 +50,44 @@ const dots = Array.from({ length: 7 }, (_, i) => ({ cx: 3 + i * 4.5, ai: i === 3
 		z-index: 60;
 		height: var(--hdr);
 		color: var(--ink);
-		transition:
-			background-color 0.3s var(--ease-out),
-			box-shadow 0.3s var(--ease-out),
-			color 0.3s var(--ease-out);
+		pointer-events: none;
+		transition: color 0.3s var(--ease-out);
 	}
 	.hdr[data-tone='ink'],
-	.hdr[data-tone='cobalt'] {
-		color: var(--cream);
+	.hdr[data-tone='azure'] {
+		color: var(--snow);
 	}
-	/* after 24px of scroll the bar takes the colour of the band under it, with a hairline */
-	.hdr.is-scrolled {
-		background: rgba(242, 237, 227, 0.9);
-		-webkit-backdrop-filter: blur(14px);
-		backdrop-filter: blur(14px);
-		box-shadow: 0 1px 0 var(--rule-ink);
-	}
-	.hdr.is-scrolled[data-tone='ink'] {
-		background: rgba(21, 18, 14, 0.92);
-		box-shadow: 0 1px 0 var(--rule-on-ink);
-	}
-	.hdr.is-scrolled[data-tone='cobalt'] {
-		background: rgba(42, 63, 240, 0.94);
-		box-shadow: 0 1px 0 rgba(246, 241, 231, 0.25);
-	}
+	/* after 24px of scroll the bar lifts off the page as a floating frosted pill, light over every band */
 	.hdr__bar {
-		height: var(--hdr);
-		max-width: var(--max);
-		margin: 0 auto;
-		padding: 0 var(--gutter);
+		pointer-events: auto;
+		position: relative;
+		height: 56px;
+		max-width: calc(var(--max) - 2 * var(--gutter) + 24px);
+		margin: 10px auto 0;
+		padding: 0 10px 0 22px;
 		display: flex;
 		align-items: center;
 		gap: 24px;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0);
+		box-shadow: 0 0 0 1px rgba(255, 255, 255, 0);
+		transition:
+			background-color 0.35s var(--ease-out),
+			box-shadow 0.35s var(--ease-out),
+			max-width 0.5s var(--ease-soft),
+			backdrop-filter 0.35s var(--ease-out);
+	}
+	.hdr.is-scrolled {
+		color: var(--ink);
+	}
+	.hdr.is-scrolled .hdr__bar {
+		max-width: min(clamp(1080px, 58vw, 1560px), calc(100% - 2 * var(--gutter) + 24px));
+		background: rgba(250, 252, 255, 0.78);
+		-webkit-backdrop-filter: blur(18px) saturate(1.4);
+		backdrop-filter: blur(18px) saturate(1.4);
+		box-shadow:
+			0 0 0 1px rgba(34, 121, 238, 0.1),
+			0 12px 36px -14px rgba(12, 34, 64, 0.3);
 	}
 	.brand {
 		display: inline-flex;
@@ -90,29 +96,27 @@ const dots = Array.from({ length: 7 }, (_, i) => ({ cx: 3 + i * 4.5, ai: i === 3
 		min-height: 44px;
 	}
 	.brand__name {
-		font-family: var(--serif);
+		font-family: var(--display);
 		font-weight: 500;
 		font-size: 25px;
-		letter-spacing: -0.03em;
+		letter-spacing: -0.025em;
 		line-height: 1;
 	}
 	.mark-line {
 		stroke: currentColor;
 		stroke-width: 0.5;
-		opacity: 0.55;
+		opacity: 0.45;
 	}
 	.mark-human {
 		fill: currentColor;
 	}
 	.mark-ai {
-		fill: var(--cobalt);
+		fill: var(--azure);
 		transition: fill 0.3s var(--ease-out);
 	}
-	.hdr[data-tone='ink'] .mark-ai {
-		fill: var(--cobalt-light);
-	}
-	.hdr[data-tone='cobalt'] .mark-ai {
-		fill: var(--cream);
+	.hdr[data-tone='ink']:not(.is-scrolled) .mark-ai,
+	.hdr[data-tone='azure']:not(.is-scrolled) .mark-ai {
+		fill: var(--aqua);
 	}
 	.hdr__links {
 		display: flex;
@@ -123,55 +127,37 @@ const dots = Array.from({ length: 7 }, (_, i) => ({ cx: 3 + i * 4.5, ai: i === 3
 		position: relative;
 		display: inline-flex;
 		align-items: center;
-		min-height: 44px;
-		padding: 0 14px;
+		min-height: 40px;
+		padding: 0 16px;
+		border-radius: 999px;
 		font-size: 15px;
 		font-weight: 500;
-		opacity: 0.78;
-		transition: opacity 0.2s var(--ease-out);
-	}
-	.hdr__links a::after {
-		content: '';
-		position: absolute;
-		left: 14px;
-		right: 14px;
-		bottom: 9px;
-		height: 1px;
-		background: currentColor;
-		transform: scaleX(0);
-		transform-origin: left;
-		transition: transform 0.35s var(--ease-out);
+		opacity: 0.8;
+		transition:
+			opacity 0.2s var(--ease-out),
+			background-color 0.25s var(--ease-out);
 	}
 	.hdr__links a:hover {
 		opacity: 1;
+		background: rgba(34, 121, 238, 0.09);
 	}
-	.hdr__links a:hover::after {
-		transform: scaleX(1);
-	}
-	/* ink on paper; cream over the dark bands */
 	.hdr__cta {
 		display: inline-flex;
 		align-items: center;
-		min-height: 42px;
+		min-height: 40px;
 		padding: 0 20px;
-		border-radius: var(--radius);
-		background: var(--ink);
-		color: var(--cream);
+		border-radius: 999px;
+		background: var(--azure);
+		color: #fff;
 		font-size: 15px;
 		font-weight: 600;
+		box-shadow: 0 8px 20px -8px rgba(34, 121, 238, 0.7);
 		transition:
 			background-color 0.2s var(--ease-out),
-			color 0.2s var(--ease-out),
 			transform 0.15s var(--ease-out);
 	}
-	.hdr[data-tone='ink'] .hdr__cta,
-	.hdr[data-tone='cobalt'] .hdr__cta {
-		background: var(--cream);
-		color: var(--ink);
-	}
 	.hdr__cta:hover {
-		background: var(--cobalt);
-		color: var(--cream);
+		background: var(--azure-deep);
 	}
 	.hdr__cta:active {
 		transform: scale(0.97);
@@ -191,9 +177,10 @@ const dots = Array.from({ length: 7 }, (_, i) => ({ cx: 3 + i * 4.5, ai: i === 3
 	}
 	.hdr__burger span {
 		position: absolute;
-		left: 10px;
-		right: 10px;
+		left: 12px;
+		right: 12px;
 		height: 1.5px;
+		border-radius: 2px;
 		background: currentColor;
 		transition: transform 0.3s var(--ease-out);
 	}
@@ -211,11 +198,16 @@ const dots = Array.from({ length: 7 }, (_, i) => ({ cx: 3 + i * 4.5, ai: i === 3
 	}
 
 	.hdr__sheet {
+		pointer-events: auto;
 		position: fixed;
-		inset: var(--hdr) 0 0 0;
-		padding: 12px var(--gutter) 32px;
-		background: var(--ink);
-		color: var(--cream);
+		inset: calc(var(--hdr) + 4px) 12px auto 12px;
+		max-height: calc(100svh - var(--hdr) - 16px);
+		overflow: auto;
+		padding: 10px 24px 24px;
+		border-radius: 28px;
+		background: var(--deep);
+		color: var(--snow);
+		box-shadow: 0 30px 80px -20px rgba(12, 34, 64, 0.6);
 		display: flex;
 		flex-direction: column;
 	}
@@ -224,9 +216,9 @@ const dots = Array.from({ length: 7 }, (_, i) => ({ cx: 3 + i * 4.5, ai: i === 3
 	}
 	.hdr__sheet a {
 		padding: 16px 0;
-		font-family: var(--serif);
-		font-size: 34px;
-		letter-spacing: -0.03em;
+		font-family: var(--display);
+		font-size: 32px;
+		letter-spacing: -0.025em;
 		border-bottom: 1px solid var(--rule-on-ink);
 	}
 	.hdr__sheet .hdr__sheet-cta {
@@ -235,22 +227,29 @@ const dots = Array.from({ length: 7 }, (_, i) => ({ cx: 3 + i * 4.5, ai: i === 3
 		text-align: center;
 		padding: 16px;
 		border-radius: var(--radius);
-		background: var(--cobalt);
-		color: var(--cream);
+		background: #fff;
+		color: var(--azure-deep);
 		font-family: var(--sans);
 		font-size: 17px;
 		font-weight: 600;
 		letter-spacing: 0;
 	}
-	.hdr.is-open {
-		color: var(--cream);
-		background: var(--ink);
+	.hdr.is-open .hdr__bar {
+		background: rgba(250, 252, 255, 0.9);
+		box-shadow: 0 0 0 1px rgba(34, 121, 238, 0.1);
 	}
-	.hdr.is-open .mark-ai {
-		fill: var(--cobalt-light);
+	.hdr.is-open {
+		color: var(--ink);
 	}
 
 	@media (max-width: 960px) {
+		.hdr__bar {
+			margin-inline: 12px;
+			max-width: none;
+		}
+		.hdr.is-scrolled .hdr__bar {
+			max-width: none;
+		}
 		.hdr__links,
 		.hdr__cta {
 			display: none;

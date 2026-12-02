@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 interface Props {
 	title?: string;
 	description?: string;
-	tone?: 'paper' | 'ink' | 'cobalt';
+	tone?: 'paper' | 'ink' | 'azure';
 }
 const {
 	title = 'SevenLinks | A human contact center with AI beside every agent',
@@ -20,7 +20,7 @@ const {
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#f2ede3" />
+		<meta name="theme-color" content="#eef4fc" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
@@ -34,9 +34,8 @@ const {
 		<meta property="og:type" content="website" />
 		<meta property="og:site_name" content="SevenLinks" />
 
-		<!-- The two faces that set the headline: Sentient, self-hosted, preloaded. -->
-		<link rel="preload" href="/fonts/sentient-400.woff2" as="font" type="font/woff2" crossorigin />
-		<link rel="preload" href="/fonts/sentient-400-italic.woff2" as="font" type="font/woff2" crossorigin />
+		<!-- General Sans, self-hosted and preloaded: it sets the whole page. -->
+		<link rel="preload" href="/fonts/general-sans.woff2" as="font" type="font/woff2" crossorigin />
 	</head>
 	<body>
 		<Header tone={tone} />
