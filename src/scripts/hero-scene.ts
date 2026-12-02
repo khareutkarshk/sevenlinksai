@@ -12,6 +12,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
+import { createFlow } from './hero-flow';
 
 interface Options {
 	hero: HTMLElement;
@@ -34,6 +35,8 @@ precision highp float;
 uniform vec2  uRes;
 uniform float uTime;
 uniform vec2  uPointer;
+uniform sampler2D tFlow; // how far the cursor has carried each point of the smoke; zero when nothing is moving
+uniform float uFlowOn;
 uniform vec2  uFocus;   // orb centre, height-normalised
 uniform float uOrbR;    // orb radius, height-normalised
 
@@ -64,6 +67,12 @@ void main(){
   // the sky deepens toward the right, so the orb has a richer blue to sit in
   col = mix(col, vec3(0.34, 0.57, 0.93), smoothstep(0.30, 1.05, st.x) * 0.62);
 
+  // a deeper, richer sky: the base is blended toward a saturated azure, deepest behind the words and lighter toward the orb.
+  // This happens before the aurora and fog, so those still drift over it as pale light.
+  // (values are linear; the output is gamma-encoded, so these land at roughly #3a58b4 on the left and #2280e0 toward the orb)
+  vec3 deepSky = mix(vec3(0.000, 0.090, 0.380), vec3(0.008, 0.240, 0.700), smoothstep(0.05, 0.95, st.x));
+  col = mix(col, deepSky, 0.95);
+
   // light gathered round the orb
   vec2 b = uv - uFocus - par * 0.4;
   float r = length(b) / uOrbR;
@@ -86,6 +95,10 @@ void main(){
   // fog: warped noise that curls and drifts like smoke. Thin on the left so the words stay clear,
   // thicker toward the orb, pale where it catches the light and soft azure in its folds.
   vec2 fp = uv * 1.05 + vec2(t * 0.9, -t * 0.35);
+
+  // the cursor moves through the smoke like a hand through air: the fluid solver carries the fog along
+  vec2 carried = texture2D(tFlow, st).xy * uFlowOn;
+  fp += vec2(carried.x * uRes.x / uRes.y, carried.y) * 1.05 * 0.8;
   vec2 q = vec2(fbm(fp), fbm(fp + vec2(5.2, 1.3)));
   vec2 rw = vec2(fbm(fp + 3.0 * q + vec2(1.7, 9.2) + t * 1.1), fbm(fp + 3.0 * q + vec2(8.3, 2.8) - t * 0.8));
   float f = fbm(fp + 3.2 * rw);
@@ -93,9 +106,9 @@ void main(){
   fmask *= mix(0.65, 1.0, smoothstep(0.55, -0.35, uv.y));            // a little more toward the foot
   float dens = smoothstep(0.36, 0.66, f) * fmask;
   float lit = smoothstep(0.38, 0.78, f + 0.55 * (q.y - 0.5));
-  vec3 fogCol = mix(vec3(0.27, 0.50, 0.91), vec3(0.99, 0.995, 1.0), lit);
+  vec3 fogCol = mix(vec3(0.20, 0.46, 0.92), vec3(0.80, 0.90, 1.0), lit);
   fogCol = mix(fogCol, mix(vec3(0.55, 0.90, 0.96), vec3(0.74, 0.70, 0.99), rw.y), 0.22);
-  col = mix(col, fogCol, dens * 0.88);
+  col = mix(col, fogCol, dens * 0.56);
 
   float tooth = fbm(uv * 2.4 + vec2(uTime * 0.004, 0.0));
   col *= 0.992 + 0.016 * tooth;
@@ -344,6 +357,8 @@ export function mountHeroScene({ hero, canvas, stage, reduceMotion }: Options) {
 			uRes: { value: new THREE.Vector2(1, 1) },
 			uTime: { value: 0 },
 			uPointer: { value: new THREE.Vector2() },
+			tFlow: { value: null as THREE.Texture | null },
+			uFlowOn: { value: 0 },
 			uFocus: { value: new THREE.Vector2() },
 			uOrbR: { value: 0.3 },
 		},
@@ -458,13 +473,27 @@ export function mountHeroScene({ hero, canvas, stage, reduceMotion }: Options) {
 	const ndc = new THREE.Vector2(0, 0);
 	const ndcSmooth = new THREE.Vector2(0, 0);
 	let lastMove = -10;
+	// the smoke moves in a small fluid simulation; where it cannot run, the fog just drifts on its own
+	const flow = reduceMotion ? null : createFlow(renderer);
+	if (flow) {
+		bgMat.uniforms.tFlow.value = flow.texture;
+		bgMat.uniforms.uFlowOn.value = 1;
+	}
+	const flowPoint = new THREE.Vector2(0.5, 0.5);
+	const flowPrev = new THREE.Vector2(0.5, 0.5);
+	const flowDelta = new THREE.Vector2();
+	let flowStamp = -1e9; // when the pointer last moved over the hero, in ms
 	hero.addEventListener('pointermove', (e) => {
 		const r = hero.getBoundingClientRect();
 		ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1));
 		lastMove = performance.now() / 1000;
+		const now = performance.now();
+		if (now - flowStamp > 300) flowPrev.set(ndc.x * 0.5 + 0.5, ndc.y * 0.5 + 0.5); // a fresh entry pushes nothing
+		flowStamp = now;
 	});
 	hero.addEventListener('pointerleave', () => {
 		lastMove = -10;
+		flowStamp = -1e9;
 		ndc.set(0, 0);
 	});
 
@@ -514,6 +543,16 @@ export function mountHeroScene({ hero, canvas, stage, reduceMotion }: Options) {
 
 		bgMat.uniforms.uTime.value = t;
 		bgMat.uniforms.uPointer.value.copy(ndcSmooth);
+
+		// the cursor pushes the air where it is, by as much as it moved since the last frame
+		if (flow) {
+			flowPoint.set(ndc.x * 0.5 + 0.5, ndc.y * 0.5 + 0.5);
+			const live = performance.now() - flowStamp < 90; // only while the pointer is actually moving
+			flowDelta.set(live ? flowPoint.x - flowPrev.x : 0, live ? flowPoint.y - flowPrev.y : 0);
+			flowPrev.copy(flowPoint);
+			flow.step(dt, flowPoint, flowDelta, heroW / Math.max(1, heroH));
+			bgMat.uniforms.tFlow.value = flow.texture;
+		}
 		dustMat.uniforms.uTime.value = t;
 		finish.uniforms.uTime.value = t;
 
