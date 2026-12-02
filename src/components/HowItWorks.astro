@@ -1,5 +1,5 @@
 ---
-// Four steps along one thread, then the record the thread ends in.
+// Four steps, each with a small piece of the real product.
 const steps = [
 	{ t: 'Contact arrives', b: 'A query lands on voice, chat, email or social, in one queue, with the customer’s history already open.' },
 	{ t: 'AI surfaces answers', b: 'The copilot recommends a resolution, pulls the right knowledge and marks the tone before the agent types a word.' },
@@ -13,31 +13,64 @@ const steps = [
 		<p class="label">How it works</p>
 		<h2 class="head">From first message<br /><i>to logged outcome.</i></h2>
 
-		<div class="line" aria-hidden="true"><span class="line__run"></span></div>
 
 		<ol class="steps">
-			{
-				steps.map((s, n) => (
-					<li data-s style={`--i: ${n * 1.1}`}>
-						<i class="node" aria-hidden="true"></i>
-						<span class="steps__n">0{n + 1}</span>
-						<h3>{s.t}</h3>
-						<p>{s.b}</p>
-					</li>
-				))
-			}
+			<!-- 1 · a contact lands, history open -->
+			<li data-s style="--i: 0">
+				<div class="frag" aria-hidden="true">
+					<div class="queue">
+					<div class="in in--on"><span class="ch">Chat</span><span class="t">Order hasn't arrived</span><em>now</em></div>
+					<div class="in"><span class="ch">Email</span><span class="t">Invoice question</span><em>1m</em></div>
+					<div class="in"><span class="ch">Voice</span><span class="t">Change of address</span><em>2m</em></div>
+					<div class="hist"><i></i>History open · 6 past contacts</div>
+					</div>
+				</div>
+				<h3>{steps[0].t}</h3>
+				<p>{steps[0].b}</p>
+			</li>
+
+			<!-- 2 · AI recommends -->
+			<li data-s style="--i: 1.1">
+				<div class="frag" aria-hidden="true">
+					<div class="rec">
+						<div class="rec__top"><span class="tag tag--ai">Recommended</span><span class="tag tag--tone">Tone: frustrated</span></div>
+						<p class="rec__t">Ship a replacement today and add a 10% credit.</p>
+						<ul class="why"><li>Order is 6 days late</li><li>Replacement in stock</li></ul>
+						<div class="rec__meta"><span>92% match</span><span>Policy KB-212</span></div>
+					</div>
+				</div>
+				<h3>{steps[1].t}</h3>
+				<p>{steps[1].b}</p>
+			</li>
+
+			<!-- 3 · the agent replies -->
+			<li data-s style="--i: 2.2">
+				<div class="frag" aria-hidden="true">
+					<div class="reply">
+						<div class="reply__who"><span class="av">MR</span>Maya R.<small>Agent</small></div>
+						<p>I'm sorry about the delay. A replacement ships today, and I've added a credit for the wait.</p>
+						<div class="tags"><span>Empathetic</span><span>Clear</span><span>On policy</span></div>
+						<div class="reply__foot"><span>Edited 1 line</span><span class="sent"><svg viewBox="0 0 16 16" width="11" height="11"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg>Sent</span></div>
+					</div>
+				</div>
+				<h3>{steps[2].t}</h3>
+				<p>{steps[2].b}</p>
+			</li>
+
+			<!-- 4 · the outcome -->
+			<li data-s style="--i: 3.3">
+				<div class="frag" aria-hidden="true">
+					<div class="out">
+						<div class="out__top"><span class="tag tag--ok">Resolved</span><small>First contact</small></div>
+						<div class="out__row"><div><b>5<span>/5</span></b><small>CSAT</small></div><div><b>4<span>m</span></b><small>Handle time</small></div></div>
+						<div class="out__bars"><i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:82%"></i><i style="--h:100%"></i></div>
+					</div>
+				</div>
+				<h3>{steps[3].t}</h3>
+				<p>{steps[3].b}</p>
+			</li>
 		</ol>
 
-		<!-- the record the thread ends in -->
-		<div class="record" data-s style="--i: 4.6">
-			<span class="tick"
-				><svg viewBox="0 0 16 16" width="12" height="12"
-					><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path></svg
-				></span
-			>
-			<span class="record__text">GM-48213 · Resolved on first contact · CSAT 5 of 5 · saved to your helpdesk and CRM · 14:02 IST</span>
-			<span class="record__ex">Example</span>
-		</div>
 	</div>
 </section>
 
@@ -47,62 +80,271 @@ const steps = [
 		color: var(--snow);
 	}
 
-	/* the thread: one line that runs through all four steps */
-	.line {
-		position: relative;
-		height: 2px;
-		margin-top: clamp(56px, 10vh, 104px);
-		border-radius: 2px;
-		background: var(--rule-on-ink);
-	}
-	.line__run {
-		position: absolute;
-		inset: 0;
-		border-radius: 2px;
-		background: linear-gradient(90deg, var(--azure-light), var(--aqua));
-		transform-origin: left;
-	}
-	:global(.js) .line__run {
-		transform: scaleX(0);
-		transition: transform 4.6s var(--ease-soft) 0.2s;
-	}
-	:global(.js) [data-story].is-in .line__run {
-		transform: scaleX(1);
-	}
-
 	.steps {
 		display: grid;
 		grid-template-columns: repeat(4, minmax(0, 1fr));
-		gap: clamp(20px, 3vw, 48px);
+		margin: clamp(48px, 8vh, 88px) calc(-1 * clamp(20px, 2.2vw, 40px)) 0;
 	}
-	.steps li {
-		position: relative;
-		margin-top: 26px;
-		padding: 28px 26px 30px;
-		border-radius: 24px;
-		background: linear-gradient(170deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03));
-		box-shadow: inset 0 0 0 1px rgba(247, 250, 255, 0.1);
+	/* hairlines between the steps, no progress bar */
+	.steps > li {
+		display: flex;
+		flex-direction: column;
+		padding-inline: clamp(20px, 2.2vw, 40px);
+		border-left: 1px solid var(--rule-on-ink);
 	}
-	/* each step ties a knot onto the thread */
-	.node {
-		position: absolute;
-		top: -31px;
-		left: 26px;
-		width: 12px;
-		height: 12px;
-		border-radius: 50%;
-		background: var(--aqua);
-		box-shadow: 0 0 0 5px rgba(111, 211, 230, 0.2);
+	.steps > li:first-child {
+		border-left: 0;
 	}
-	.steps__n {
-		font-size: 13px;
-		font-weight: 600;
+
+	/* the product fragment */
+	.frag {
+		height: clamp(196px, 13.5vw, 232px);
+		margin-bottom: 26px;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-start;
+		gap: 6px;
+		font-size: clamp(11.5px, 0.82vw, 14px);
+		color: var(--on-ink-2);
+	}
+	.frag small {
+		font-size: 0.9em;
+		color: var(--on-ink-3);
+	}
+	.tag {
+		display: inline-flex;
+		padding: 0.22em 0.7em;
+		border-radius: 999px;
+		font-size: 0.86em;
+		font-weight: 500;
+		background: rgba(247, 250, 255, 0.1);
+		color: var(--on-ink-2);
+	}
+	.tag--ai {
+		background: rgba(34, 121, 238, 0.28);
 		color: var(--azure-light);
 	}
-	.steps h3 {
-		margin-top: 14px;
+	.tag--tone {
+		background: rgba(240, 164, 58, 0.18);
+		color: #f6c277;
+	}
+	.tag--ok {
+		background: rgba(111, 211, 230, 0.18);
+		color: var(--aqua);
+	}
+
+	/* 1 */
+	.queue {
+		justify-content: flex-start;
+		padding: 0.4em 0.6em;
+	}
+	.in {
+		flex: 1;
+		display: flex;
+		align-items: center;
+		gap: 0.8em;
+		padding: 0 0.6em;
+		border-radius: 9px;
+		opacity: 0.6;
+	}
+	.in + .in {
+		box-shadow: 0 -1px 0 var(--rule-on-ink);
+	}
+	.in--on {
+		background: rgba(154, 203, 255, 0.14);
+		color: var(--snow);
+		opacity: 1;
+		box-shadow: none !important;
+	}
+	.in .ch {
+		width: 3.2em;
+		font-size: 0.86em;
+		color: var(--azure-light);
+	}
+	.in .t {
+		flex: 1;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+	.in em {
+		font-style: normal;
+		font-size: 0.86em;
+		color: var(--on-ink-3);
+	}
+	.hist {
+		flex: none;
+		display: flex;
+		align-items: center;
+		gap: 0.6em;
+		padding: 0.8em 0.6em 0.5em;
+		border-top: 1px solid var(--rule-on-ink);
+		font-size: 0.92em;
+		color: var(--on-ink-2);
+	}
+	.hist i {
+		width: 0.5em;
+		height: 0.5em;
+		border-radius: 50%;
+		background: var(--aqua);
+	}
+
+	/* 2, 3, 4 share a glass card */
+	.queue,
+	.rec,
+	.reply,
+	.out {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: 1.1em 1.2em;
+		border-radius: 14px;
+		background: rgba(247, 250, 255, 0.07);
+		box-shadow: inset 0 0 0 1px var(--rule-on-ink);
+	}
+	.rec__top,
+	.out__top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.5em;
+	}
+	.rec__t {
+		margin: 0.9em 0 0 !important;
+		max-width: none !important;
+		font-size: 1.12em !important;
+		line-height: 1.35 !important;
+		color: var(--snow) !important;
+		letter-spacing: -0.01em;
+	}
+	.rec__meta {
+		display: flex;
+		gap: 1.2em;
+		margin-top: 0.9em;
+		padding-top: 0.8em;
+		border-top: 1px solid var(--rule-on-ink);
+		font-size: 0.88em;
+		color: var(--on-ink-3);
+	}
+	.reply__who {
+		display: flex;
+		align-items: center;
+		gap: 0.6em;
+		color: var(--snow);
+		font-weight: 500;
+	}
+	.reply__who small {
+		margin-left: auto;
+	}
+	.av {
+		display: grid;
+		place-items: center;
+		width: 2em;
+		height: 2em;
+		border-radius: 50%;
+		background: var(--snow);
+		color: var(--ink);
+		font-size: 0.8em;
+		font-weight: 600;
+	}
+	.reply p {
+		margin: 0.9em 0 0 !important;
+		max-width: none !important;
+		font-size: 1em !important;
+		line-height: 1.45 !important;
+		color: var(--snow) !important;
+	}
+	.reply__foot {
+		display: flex;
+		justify-content: space-between;
+		margin-top: 0.9em;
+		font-size: 0.88em;
+		color: var(--on-ink-3);
+	}
+	.sent {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35em;
+		color: var(--aqua);
+	}
+	.out__row {
+		display: flex;
+		gap: 2.4em;
+	}
+	.out__row div {
+		display: flex;
+		flex-direction: column;
+		gap: 0.35em;
+	}
+	.out__row b {
 		font-family: var(--display);
-		font-size: clamp(26px, 2.5vw, 36px);
+		font-size: 2.6em;
+		font-weight: 500;
+		letter-spacing: -0.04em;
+		line-height: 1;
+		color: var(--snow);
+	}
+	.out__row b span {
+		font-size: 0.45em;
+		color: var(--on-ink-3);
+		margin-left: 0.1em;
+	}
+	.why {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 0.45em;
+		font-size: 0.95em;
+		color: var(--on-ink-2);
+	}
+	.why li {
+		display: flex;
+		align-items: center;
+		gap: 0.6em;
+	}
+	.why li::before {
+		content: '';
+		width: 0.4em;
+		height: 0.4em;
+		border-radius: 50%;
+		background: var(--azure-light);
+	}
+	.tags {
+		display: flex;
+		gap: 0.45em;
+	}
+	.tags span {
+		padding: 0.22em 0.7em;
+		border-radius: 999px;
+		font-size: 0.86em;
+		color: var(--on-ink-2);
+		box-shadow: inset 0 0 0 1px var(--rule-on-ink);
+	}
+	.out__bars {
+		display: flex;
+		align-items: flex-end;
+		gap: 4px;
+		flex: 1;
+		margin-top: 1.1em;
+	}
+	.out__bars i {
+		flex: 1;
+		height: var(--h);
+		border-radius: 2px;
+		background: rgba(154, 203, 255, 0.35);
+		transform-origin: bottom;
+	}
+	.out__bars i:last-child {
+		background: var(--aqua);
+	}
+
+	.steps h3 {
+		margin-top: 0;
+		font-family: var(--display);
+		font-size: clamp(24px, 2.2vw, 34px);
 		font-weight: 500;
 		letter-spacing: -0.025em;
 		line-height: 1.08;
@@ -116,50 +358,75 @@ const steps = [
 		color: var(--on-ink-2);
 	}
 
-	.record {
-		margin-top: clamp(48px, 8vh, 88px);
-		display: flex;
-		align-items: center;
-		gap: 14px;
-		padding: 16px 22px;
-		border-radius: 999px;
-		background: rgba(255, 255, 255, 0.07);
-		box-shadow: inset 0 0 0 1px var(--rule-on-ink);
-		font-size: 14px;
-		line-height: 1.5;
-		color: var(--on-ink-2);
+	/* fragments settle once the thread starts running */
+	:global(.js) .frag > * {
+		opacity: 0;
+		transform: translateY(8px);
+		transition:
+			opacity 0.7s var(--ease-out),
+			transform 0.7s var(--ease-out);
+		transition-delay: calc(var(--i) * 0.9s * 0.55 + 0.3s);
 	}
-	.record .tick {
-		background: linear-gradient(160deg, var(--aqua), #4fa8e8);
-		color: var(--ink);
+	:global(.js) [data-story].is-in .frag > * {
+		opacity: 1;
+		transform: none;
 	}
-	.record__text {
-		flex: 1;
+	:global(.js) .frag > *:nth-child(2) {
+		transition-delay: calc(var(--i) * 0.5s + 0.4s);
 	}
-	.record__ex {
-		color: var(--on-ink-3);
+	:global(.js) .frag > *:nth-child(3) {
+		transition-delay: calc(var(--i) * 0.5s + 0.5s);
+	}
+	:global(.js) .frag > *:nth-child(4) {
+		transition-delay: calc(var(--i) * 0.5s + 0.6s);
+	}
+	/* the in-queue rows keep their resting dim once settled */
+	:global(.js) [data-story].is-in .in:not(.in--on) {
+		opacity: 0.6;
+	}
+	:global(.js) .out__bars i {
+		transform: scaleY(0);
+		transition: transform 0.6s var(--ease-out);
+		transition-delay: calc(var(--i) * 0.5s + 0.7s);
+	}
+	:global(.js) [data-story].is-in .out__bars i {
+		transform: none;
 	}
 
 	@media (max-width: 960px) {
 		.steps {
 			grid-template-columns: 1fr 1fr;
-			row-gap: 48px;
+			row-gap: 56px;
+		}
+		.steps > li:nth-child(odd) {
+			border-left: 0;
+		}
+		.frag {
+			font-size: 13px;
 		}
 	}
 	@media (max-width: 560px) {
 		.steps {
 			grid-template-columns: 1fr;
 		}
-		.record {
-			align-items: flex-start;
-			flex-wrap: wrap;
-			border-radius: 24px;
+		.steps {
+			margin-inline: 0;
+		}
+		.steps > li,
+		.steps > li:nth-child(even) {
+			padding-inline: 0;
+			border-left: 0;
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		:global(.js) .line__run {
+		:global(.js) .frag > *,
+		:global(.js) .out__bars i {
 			transform: none;
 			transition: none;
+			opacity: 1;
+		}
+		:global(.js) .in:not(.in--on) {
+			opacity: 0.6;
 		}
 	}
 </style>
