@@ -277,19 +277,30 @@ const bars = heights.map((h, n) => ({ h, n, warn: n >= 11 && n <= 17 }));
 	.tile--dark .label small {
 		margin-left: auto;
 	}
+	/* status is a word with a dot, not a pill */
 	.chip {
 		display: inline-flex;
 		align-items: center;
-		padding: 0.25em 0.7em;
-		border-radius: 999px;
-		font-size: 0.86em;
+		gap: 0.5em;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		font-size: 0.9em;
 		font-weight: 500;
 		color: var(--azure-deep);
-		background: var(--azure-soft);
+	}
+	.chip::before {
+		content: '';
+		width: 0.45em;
+		height: 0.45em;
+		border-radius: 50%;
+		background: currentColor;
+	}
+	.big .chip::before {
+		display: none;
 	}
 	.chip--warn {
-		color: #8a5200;
-		background: #fff1d6;
+		color: #b06a00;
 	}
 
 	/* 1 · agent */
@@ -351,12 +362,14 @@ const bars = heights.map((h, n) => ({ h, n, warn: n >= 11 && n <= 17 }));
 		padding-top: 0.9em;
 		border-top: 1px solid var(--line);
 	}
-	.tags span {
-		padding: 0.25em 0.7em;
-		border-radius: 999px;
-		font-size: 0.86em;
-		color: var(--fg-2);
-		box-shadow: inset 0 0 0 1px var(--line);
+	.tags {
+		gap: 0;
+		font-size: 0.9em;
+		color: var(--fg-3);
+	}
+	.tags span + span::before {
+		content: '·';
+		margin-inline: 0.55em;
 	}
 
 	/* 2 · AI */

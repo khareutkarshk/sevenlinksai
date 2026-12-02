@@ -1,31 +1,5 @@
 ---
-// The offer as a rate card: two columns on one rule. Copy follows the live site; no prices are invented.
-const plans = [
-	{
-		name: 'Fixed seats',
-		line: 'Agents reserved for your brand, at a flat monthly rate.',
-		rows: [
-			'Dedicated agents, trained on your brand',
-			'Seat availability guaranteed',
-			'One flat rate each month',
-			'Quality monitoring included',
-			'Scale up or down every quarter',
-		],
-		cta: { label: 'Get seat pricing', primary: true },
-	},
-	{
-		name: 'Pay per outcome',
-		line: 'Pay for resolved tickets, happy customers or the results you name.',
-		rows: [
-			'Billed per resolution or outcome metric',
-			'Nothing for interactions we don’t resolve',
-			'Our earnings follow our performance',
-			'KPIs defined per contract',
-			'Suits high, uneven volumes',
-		],
-		cta: { label: 'Discuss the outcome model', primary: false },
-	},
-];
+// Two ways to pay. Each plan opens with a small picture of how it bills. Copy follows the live site; no prices are invented.
 ---
 
 <section class="band band--paper" id="pricing" data-tone="paper">
@@ -39,20 +13,55 @@ const plans = [
 		</div>
 
 		<div class="plans" data-story>
-			{
-				plans.map((p, n) => (
-					<article class="plan" data-s style={`--i: ${n}`}>
-						<h3 class="plan__name">{p.name}</h3>
-						<p class="plan__line">{p.line}</p>
-						<ul class="plan__rows">
-							{p.rows.map((r) => <li>{r}</li>)}
+			<!-- 1 · seats -->
+			<article class="plan" data-s style="--i: 0">
+				<div class="frag" aria-hidden="true">
+					<div class="ui">
+						<div class="ui__top"><span>Your team</span><span class="chip">Flat monthly rate</span></div>
+						<div class="seats">
+							<figure class="seat" style="--n: 0"><img src="/team/t1.jpg" alt="" width="120" height="120" loading="lazy" /><figcaption>Arjun<small>Tier 1</small></figcaption></figure>
+							<figure class="seat" style="--n: 1"><img src="/team/t2.jpg" alt="" width="120" height="120" loading="lazy" /><figcaption>Rohan<small>Tier 2</small></figcaption></figure>
+							<figure class="seat" style="--n: 2"><img src="/team/t4.jpg" alt="" width="120" height="120" loading="lazy" /><figcaption>Meera<small>Team lead</small></figcaption></figure>
+							<span class="seat seat--add" style="--n: 3"><i><svg viewBox="0 0 12 12" width="12" height="12"><path d="M6 1.5v9M1.5 6h9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg></i><small>Add a seat</small></span>
+						</div>
+						<div class="ui__foot"><span>3 seats reserved</span><span>Next quarter: adjust</span></div>
+					</div>
+				</div>
+				<h3 class="plan__name">Fixed seats</h3>
+				<p class="plan__line">Agents reserved for your brand, at a flat monthly rate.</p>
+				<ul class="rows">
+					<li>Dedicated agents, trained on your brand</li>
+					<li>Seat availability guaranteed</li>
+					<li>One flat rate each month</li>
+					<li>Quality monitoring included</li>
+					<li>Scale up or down every quarter</li>
+				</ul>
+				<a class="cta cta--primary" href="mailto:jaffer@sevenlinks.ai">Get seat pricing</a>
+			</article>
+
+			<!-- 2 · outcomes -->
+			<article class="plan plan--dark" data-s style="--i: 1">
+				<div class="frag" aria-hidden="true">
+					<div class="ui">
+						<div class="ui__top"><span>This week</span><span class="chip">Billed per outcome</span></div>
+						<ul class="ledger">
+							<li style="--n:0"><span class="id">Refund issued</span><em class="ok">Resolved</em><b>Billed</b></li>
+							<li style="--n:1" class="is-open"><span class="id">Waiting on customer</span><em>Open</em><b>Not billed</b></li>
+							<li style="--n:2"><span class="id">Delivery rescheduled</span><em class="ok">Resolved</em><b>Billed</b></li>
 						</ul>
-						<a class:list={['btn', p.cta.primary ? 'btn--primary' : 'btn--quiet']} href="mailto:jaffer@sevenlinks.ai">
-							{p.cta.label}
-						</a>
-					</article>
-				))
-			}
+					</div>
+				</div>
+				<h3 class="plan__name">Pay per outcome</h3>
+				<p class="plan__line">Pay for resolved tickets, happy customers or the results you name.</p>
+				<ul class="rows">
+					<li>Billed per resolution or outcome metric</li>
+					<li>Nothing for interactions we don’t resolve</li>
+					<li>Our earnings follow our performance</li>
+					<li>KPIs defined per contract</li>
+					<li>Suits high, uneven volumes</li>
+				</ul>
+				<a class="cta cta--light" href="mailto:jaffer@sevenlinks.ai">Discuss the outcome model</a>
+			</article>
 		</div>
 	</div>
 </section>
@@ -75,67 +84,267 @@ const plans = [
 	.plans {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: clamp(16px, 2vw, 28px);
+		max-width: 1080px;
+		margin-inline: auto;
+		gap: clamp(14px, 1.4vw, 22px);
 	}
 	.plan {
-		padding: clamp(28px, 3.4vw, 52px);
+		--fg: var(--ink);
+		--fg-2: var(--ink-2);
+		--line: var(--rule);
+		--surface: #f1f6fd;
 		display: flex;
 		flex-direction: column;
-		border-radius: 32px;
+		padding: clamp(22px, 2vw, 34px);
+		border-radius: 26px;
 		background: #fff;
-		box-shadow: var(--shadow-card);
+		box-shadow: inset 0 0 0 1px var(--rule);
+		color: var(--fg);
 	}
-	/* the second plan floats in a gentle wash of sky */
-	.plan + .plan {
-		background: linear-gradient(165deg, #ffffff 0%, #e6f0ff 100%);
-		box-shadow:
-			inset 0 0 0 1px rgba(34, 121, 238, 0.14),
-			var(--shadow-card);
+	.plan--dark {
+		--fg: var(--snow);
+		--fg-2: var(--on-ink-2);
+		--line: var(--rule-on-ink);
+		--surface: rgba(247, 250, 255, 0.07);
+		background: var(--deep);
+		box-shadow: none;
 	}
+
+	/* the picture of how it bills */
+	.frag {
+		height: clamp(168px, 11vw, 200px);
+		margin-bottom: clamp(20px, 1.8vw, 30px);
+		font-size: clamp(12px, 0.8vw, 14px);
+	}
+	.ui {
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: 1.1em 1.2em;
+		border-radius: 14px;
+		background: var(--surface);
+		box-shadow: inset 0 0 0 1px var(--line);
+		color: var(--fg-2);
+	}
+	.ui__top,
+	.ui__foot {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1em;
+		font-size: 0.92em;
+	}
+	.ui__foot {
+		padding-top: 0.9em;
+		border-top: 1px solid var(--line);
+		color: var(--fg-2);
+	}
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5em;
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		font-size: 0.95em;
+		font-weight: 500;
+		color: var(--azure-deep);
+	}
+	.chip::before {
+		content: '';
+		width: 0.45em;
+		height: 0.45em;
+		border-radius: 50%;
+		background: currentColor;
+	}
+	.plan--dark .chip {
+		color: var(--aqua);
+	}
+
+	.seats {
+		display: flex;
+		align-items: flex-start;
+		gap: 1.4em;
+	}
+	.seat {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.5em;
+		font-size: 0.92em;
+		color: var(--ink);
+	}
+	.seat img {
+		object-position: 50% 50%;
+		width: 4.2em;
+		height: 4.2em;
+		border-radius: 50%;
+		object-fit: cover;
+		box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--line);
+	}
+	.seat figcaption {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		font-weight: 500;
+		line-height: 1.25;
+	}
+	.seat small {
+		font-size: 0.86em;
+		font-weight: 400;
+		color: var(--ink-3);
+	}
+	.seat--add i {
+		display: grid;
+		place-items: center;
+		width: 4.2em;
+		height: 4.2em;
+		border-radius: 50%;
+		color: var(--azure-deep);
+		box-shadow: inset 0 0 0 1.5px var(--azure);
+		opacity: 0.8;
+	}
+
+	.ledger {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+	}
+	.ledger li {
+		display: grid;
+		grid-template-columns: 1fr auto 5.6em;
+		align-items: center;
+		gap: 1em;
+		padding: 0.75em 0;
+		border-top: 1px solid var(--line);
+		color: var(--snow);
+		font-size: 1em;
+	}
+	.ledger li:first-child {
+		border-top: 0;
+	}
+	.ledger em {
+		font-style: normal;
+		font-size: 0.88em;
+		color: var(--on-ink-3);
+	}
+	.ledger em.ok {
+		color: var(--aqua);
+	}
+	.ledger b {
+		font-weight: 500;
+		text-align: right;
+	}
+	.ledger .is-open b {
+		color: var(--on-ink-3);
+		font-weight: 400;
+		text-decoration: line-through;
+		text-decoration-color: rgba(185, 203, 230, 0.5);
+	}
+	.ledger .is-open .id {
+		color: var(--on-ink-2);
+	}
+
 	.plan__name {
 		font-family: var(--display);
-		font-size: clamp(32px, 3.4vw, 50px);
+		font-size: clamp(26px, 2.2vw, 38px);
 		font-weight: 500;
-		letter-spacing: -0.025em;
+		letter-spacing: -0.03em;
 		line-height: 1.05;
 	}
 	.plan__line {
-		margin-top: 12px;
-		max-width: 32ch;
-		font-size: 17px;
+		margin-top: 10px;
+		max-width: 36ch;
+		font-size: clamp(15px, 0.95vw, 17px);
 		line-height: 1.45;
-		color: var(--ink-2);
+		color: var(--fg-2);
 	}
-	.plan__rows {
-		margin: 30px 0 34px;
-		border-top: 1px solid var(--rule);
+	.rows {
+		margin: 22px 0 28px;
+		padding: 0;
+		list-style: none;
+		border-top: 1px solid var(--line);
 	}
-	.plan + .plan .plan__rows,
-	.plan + .plan .plan__rows li {
-		border-color: rgba(34, 121, 238, 0.14);
-	}
-	.plan__rows li {
+	.rows li {
 		position: relative;
-		padding: 13px 0 13px 22px;
-		border-bottom: 1px solid var(--rule);
-		font-size: 16px;
+		padding: 11px 0 11px 28px;
+		border-bottom: 1px solid var(--line);
+		font-size: 15px;
+		color: var(--fg);
 	}
-	.plan__rows li::before {
+	.rows li::before {
 		content: '';
 		position: absolute;
-		left: 0;
-		top: 21px;
-		width: 8px;
-		height: 8px;
-		border-radius: 50%;
+		left: 2px;
+		top: 50%;
+		width: 14px;
+		height: 14px;
+		margin-top: -7px;
 		background: var(--azure);
-		box-shadow: 0 0 0 3px rgba(34, 121, 238, 0.15);
+		-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
 	}
-	.plan .btn {
-		margin-top: auto;
-		align-self: flex-start;
+	.plan--dark .rows li::before {
+		background: var(--aqua);
 	}
 
+	.cta {
+		margin-top: auto;
+		align-self: flex-start;
+		display: inline-flex;
+		align-items: center;
+		height: 46px;
+		padding: 0 22px;
+		border-radius: 999px;
+		font-size: 15px;
+		font-weight: 500;
+		transition:
+			transform 0.16s var(--ease-out),
+			background-color 0.2s ease;
+	}
+	.cta:active {
+		transform: scale(0.97);
+	}
+	.cta--primary {
+		background: var(--azure);
+		color: #fff;
+	}
+	.cta--light {
+		background: var(--snow);
+		color: var(--ink);
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.cta--primary:hover {
+			background: var(--azure-deep);
+		}
+		.cta--light:hover {
+			background: #fff;
+		}
+	}
+
+	/* the pictures settle once */
+	:global(.js) .seat,
+	:global(.js) .ledger li {
+		opacity: 0;
+		transform: translateY(6px);
+		transition:
+			opacity 0.6s var(--ease-out),
+			transform 0.6s var(--ease-out);
+		transition-delay: calc(var(--i, 0) * 0.15s + var(--n) * 70ms + 0.3s);
+	}
+	:global(.js) .plan:nth-child(2) .ledger li {
+		transition-delay: calc(var(--n) * 120ms + 0.5s);
+	}
+	:global(.js) [data-story].is-in .seat,
+	:global(.js) [data-story].is-in .ledger li {
+		opacity: 1;
+		transform: none;
+	}
+	
 	@media (max-width: 960px) {
 		.top {
 			grid-template-columns: 1fr;
@@ -147,6 +356,17 @@ const plans = [
 		}
 		.plan {
 			border-radius: 26px;
+		}
+		.frag {
+			font-size: 13px;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		:global(.js) .seat,
+		:global(.js) .ledger li {
+			transition: none;
+			opacity: 1;
+			transform: none;
 		}
 	}
 </style>

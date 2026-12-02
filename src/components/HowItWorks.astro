@@ -111,25 +111,29 @@ const steps = [
 		font-size: 0.9em;
 		color: var(--on-ink-3);
 	}
+	/* labels are a word with a dot, not a pill */
 	.tag {
 		display: inline-flex;
-		padding: 0.22em 0.7em;
-		border-radius: 999px;
-		font-size: 0.86em;
+		align-items: center;
+		gap: 0.5em;
+		font-size: 0.9em;
 		font-weight: 500;
-		background: rgba(247, 250, 255, 0.1);
 		color: var(--on-ink-2);
 	}
+	.tag::before {
+		content: '';
+		width: 0.45em;
+		height: 0.45em;
+		border-radius: 50%;
+		background: currentColor;
+	}
 	.tag--ai {
-		background: rgba(34, 121, 238, 0.28);
 		color: var(--azure-light);
 	}
 	.tag--tone {
-		background: rgba(240, 164, 58, 0.18);
-		color: #f6c277;
+		color: #f2b560;
 	}
 	.tag--ok {
-		background: rgba(111, 211, 230, 0.18);
 		color: var(--aqua);
 	}
 
@@ -316,12 +320,14 @@ const steps = [
 		display: flex;
 		gap: 0.45em;
 	}
-	.tags span {
-		padding: 0.22em 0.7em;
-		border-radius: 999px;
-		font-size: 0.86em;
-		color: var(--on-ink-2);
-		box-shadow: inset 0 0 0 1px var(--rule-on-ink);
+	.tags {
+		gap: 0;
+		font-size: 0.9em;
+		color: var(--on-ink-3);
+	}
+	.tags span + span::before {
+		content: '·';
+		margin-inline: 0.55em;
 	}
 	.out__bars {
 		display: flex;
