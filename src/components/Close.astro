@@ -1,16 +1,20 @@
 ---
-// The close: one invitation set at display size, and the seven links drawn along the foot.
-// Six are people. The fourth, in the middle, is the AI.
-const links = Array.from({ length: 7 }, (_, i) => ({ x: 20 + i * 190, ai: i === 3 }));
+// The close: one invitation at display size, what happens after you write, and where to reach us.
+// The three steps restate what the site already says: tell us the volume, choose a model, live within days.
+const next = [
+	{ t: 'Tell us your volume', b: 'The channels, hours and languages you need covered.' },
+	{ t: 'Choose how you pay', b: 'Fixed seats, or pay per outcome.' },
+	{ t: 'Go live', b: 'Your team can be live within days, not months.' },
+];
 ---
 
 <section class="band band--ink close" id="start" data-tone="ink" data-story>
 	<div class="wrap">
 		<p class="label">Start</p>
 		<div class="grid">
-			<h2 class="head">Ask for<br /><i>a proposal.</i></h2>
-			<div class="side">
-				<p class="lede">Dedicated seats or pay per outcome. Your team can be live within days.</p>
+			<div class="lead">
+				<h2 class="head">Ask for<br /><i>a proposal.</i></h2>
+				<p class="lede">Dedicated seats or pay per outcome. We reply with a plan that fits how your volume behaves.</p>
 				<div class="actions">
 					<a class="btn btn--primary" href="mailto:jaffer@sevenlinks.ai">
 						Get a proposal
@@ -21,38 +25,63 @@ const links = Array.from({ length: 7 }, (_, i) => ({ x: 20 + i * 190, ai: i === 
 					<a class="link" href="mailto:jaffer@sevenlinks.ai">Talk to sales</a>
 				</div>
 			</div>
+
+			<ol class="next">
+				{
+					next.map((s, n) => (
+						<li style={`--n:${n}`}>
+							<h3>{s.t}</h3>
+							<p>{s.b}</p>
+						</li>
+					))
+				}
+			</ol>
 		</div>
 
-		<svg class="chain" viewBox="0 0 1180 40" preserveAspectRatio="none" aria-hidden="true">
-			<path class="chain__line" d="M20 20 H1160" pathLength="1" />
-			{links.map((l, n) => <circle class={l.ai ? 'chain__dot chain__dot--ai' : 'chain__dot'} cx={l.x} cy="20" r={l.ai ? 9 : 6} style={`--n:${n}`} />)}
-		</svg>
+		<div class="foot">
+			<a href="mailto:jaffer@sevenlinks.ai">jaffer@sevenlinks.ai</a>
+			<span>Mumbai, India</span>
+		</div>
 	</div>
 </section>
 
 <style>
 	.close {
-		padding-bottom: clamp(48px, 8vh, 88px);
+		position: relative;
+		overflow: hidden;
+		padding-bottom: clamp(40px, 6vh, 72px);
+	}
+	/* one soft light from the top right, nothing else */
+	.close::before {
+		content: '';
+		position: absolute;
+		inset: -20% -10% auto auto;
+		width: 60vw;
+		height: 60vw;
+		max-width: 900px;
+		max-height: 900px;
+		background: radial-gradient(closest-side, rgba(70, 150, 255, 0.28), transparent);
+		pointer-events: none;
+	}
+	.close .wrap {
+		position: relative;
 	}
 	.grid {
 		display: grid;
 		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-		gap: clamp(32px, 6vw, 96px);
+		gap: clamp(40px, 7vw, 120px);
 		align-items: end;
 		margin-top: 24px;
 	}
 	.close .head {
-		font-size: clamp(54px, 9.4vw, 148px);
-		line-height: 0.94;
+		font-size: clamp(52px, 8vw, 128px);
+		line-height: 0.95;
 		letter-spacing: -0.04em;
 		color: var(--snow);
 	}
-	.side {
-		padding-bottom: 12px;
-	}
-	.side .lede {
-		margin-top: 0;
-		max-width: 30ch;
+	.lead .lede {
+		margin-top: clamp(24px, 3vh, 36px);
+		max-width: 34ch;
 	}
 	.actions {
 		margin-top: 30px;
@@ -65,47 +94,109 @@ const links = Array.from({ length: 7 }, (_, i) => ({ x: 20 + i * 190, ai: i === 
 		color: var(--snow);
 	}
 
-	.chain {
-		display: block;
-		width: 100%;
-		height: 40px;
-		margin-top: clamp(56px, 10vh, 112px);
-		overflow: visible;
+	/* what happens next: a thread with three knots */
+	.next {
+		position: relative;
+		margin: 0;
+		padding: 0 0 0 34px;
+		list-style: none;
+		display: flex;
+		flex-direction: column;
+		--gap: clamp(26px, 4vh, 40px);
+		gap: var(--gap);
 	}
-	.chain__line {
-		fill: none;
-		stroke: var(--on-ink-3);
-		stroke-width: 1.5;
-		stroke-linecap: round;
-		vector-effect: non-scaling-stroke;
-		stroke-dasharray: 1;
-		stroke-dashoffset: 0;
+	.next li {
+		position: relative;
 	}
-	.chain__dot {
-		fill: var(--snow);
+	.next li::before {
+		content: '';
+		position: absolute;
+		left: -34px;
+		top: 0.5em;
+		width: 11px;
+		height: 11px;
+		border-radius: 50%;
+		background: var(--ink);
+		box-shadow: 0 0 0 2px var(--on-ink-3);
 	}
-	.chain__dot--ai {
-		fill: var(--aqua);
-		filter: drop-shadow(0 0 8px rgba(111, 211, 230, 0.7));
+	.next li:last-child::before {
+		box-shadow: 0 0 0 2px var(--aqua);
+		background: var(--aqua);
 	}
-	:global(.js) .close .chain__line {
-		stroke-dashoffset: 1;
-		transition: stroke-dashoffset 2.4s var(--ease-soft);
+	/* a short segment joins each knot to the next; nothing trails after the last */
+	.next li:not(:last-child)::after {
+		content: '';
+		position: absolute;
+		left: -29px;
+		top: calc(0.5em + 11px);
+		height: calc(100% + var(--gap) - 11px);
+		width: 1px;
+		background: var(--rule-on-ink);
+		transform-origin: top;
 	}
-	:global(.js) .close .chain__dot {
+	.next h3 {
+		font-family: var(--display);
+		font-size: clamp(21px, 1.8vw, 30px);
+		font-weight: 500;
+		letter-spacing: -0.025em;
+		line-height: 1.15;
+		color: var(--snow);
+	}
+	.next p {
+		margin-top: 6px;
+		max-width: 34ch;
+		font-size: clamp(15px, 1vw, 17px);
+		line-height: 1.5;
+		color: var(--on-ink-2);
+	}
+
+	.foot {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		gap: 8px 32px;
+		margin-top: clamp(56px, 9vh, 104px);
+		padding-top: 22px;
+		border-top: 1px solid var(--rule-on-ink);
+		font-size: 15px;
+		color: var(--on-ink-3);
+	}
+	.foot a {
+		color: var(--on-ink-2);
+		text-decoration: underline;
+		text-decoration-color: rgba(185, 203, 230, 0.35);
+		text-underline-offset: 4px;
+		text-decoration-thickness: 1px;
+		transition: color 0.2s ease;
+	}
+	@media (hover: hover) and (pointer: fine) {
+		.foot a:hover {
+			color: var(--snow);
+		}
+	}
+
+	/* settle once */
+	:global(.js) .close .lead,
+	:global(.js) .close .next li {
 		opacity: 0;
-		transform-box: fill-box;
-		transform-origin: center;
-		transform: scale(0.3);
+		transform: translateY(10px);
 		transition:
-			opacity 0.5s var(--ease-out) calc(0.2s + var(--n) * 0.3s),
-			transform 0.7s var(--ease-out) calc(0.2s + var(--n) * 0.3s);
+			opacity 0.8s var(--ease-out),
+			transform 0.8s var(--ease-out);
 	}
-	:global(.js) .close.is-in .chain__line {
-		stroke-dashoffset: 0;
+	:global(.js) .close .next li {
+		transition-delay: calc(0.35s + var(--n) * 0.18s);
 	}
-	:global(.js) .close.is-in .chain__dot {
+	:global(.js) .close .next li::after {
+		transform: scaleY(0);
+		transition: transform 0.6s var(--ease-soft) calc(0.6s + var(--n) * 0.18s);
+	}
+	:global(.js) .close.is-in .lead,
+	:global(.js) .close.is-in .next li {
 		opacity: 1;
+		transform: none;
+	}
+	:global(.js) .close.is-in .next li::after {
 		transform: none;
 	}
 
@@ -115,11 +206,9 @@ const links = Array.from({ length: 7 }, (_, i) => ({ x: 20 + i * 190, ai: i === 
 		}
 	}
 	@media (prefers-reduced-motion: reduce) {
-		:global(.js) .close .chain__line {
-			stroke-dashoffset: 0;
-			transition: none;
-		}
-		:global(.js) .close .chain__dot {
+		:global(.js) .close .lead,
+		:global(.js) .close .next li,
+		:global(.js) .close .next li::after {
 			opacity: 1;
 			transform: none;
 			transition: none;
