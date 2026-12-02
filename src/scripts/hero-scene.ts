@@ -108,7 +108,7 @@ void main(){
   float lit = smoothstep(0.38, 0.78, f + 0.55 * (q.y - 0.5));
   vec3 fogCol = mix(vec3(0.20, 0.46, 0.92), vec3(0.80, 0.90, 1.0), lit);
   fogCol = mix(fogCol, mix(vec3(0.55, 0.90, 0.96), vec3(0.74, 0.70, 0.99), rw.y), 0.22);
-  col = mix(col, fogCol, dens * 0.56);
+  col = mix(col, fogCol, dens * 0.37);
 
   float tooth = fbm(uv * 2.4 + vec2(uTime * 0.004, 0.0));
   col *= 0.992 + 0.016 * tooth;
@@ -224,6 +224,7 @@ void main(){
 
 const ORB_FRAG = /* glsl */ `
 precision highp float;
+${SNOISE}
 uniform float uTime;
 varying vec3  vN;
 varying float vH;
@@ -233,7 +234,7 @@ float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453
 void main(){
   vec3 n = normalize(vN);
 
-  // matte, wrapped light and no specular, so nothing can look glossy
+  // soft wrapped light
   vec3 L1 = normalize(vec3(-0.45, 0.60, 0.66));   // key, upper left
   vec3 L2 = normalize(vec3(0.80, -0.50, 0.30));   // bounce off the paper, lower right
   float key = pow(dot(n, L1) * 0.5 + 0.5, 2.1);
@@ -259,6 +260,11 @@ void main(){
   float lit = smoothstep(0.1, 0.7, key);
   col += aqua * pow(f1, 2.2) * (0.03 + 0.12 * lit);
   col += vec3(0.62, 0.58, 0.98) * pow(f2, 3.0) * (0.03 + 0.10 * lit);
+
+  // a broad, soft highlight where the key light lands, for volume, and a very fine tooth across the surface
+  vec3 H = normalize(L1 + vec3(0.0, 0.0, 1.0));
+  col += lite * pow(max(dot(n, H), 0.0), 7.0) * 0.045;
+  col += (snoise(vD * 46.0) * 0.5 + snoise(vD * 97.0) * 0.25) * 0.012;
 
   col += (hash(gl_FragCoord.xy) - 0.5) * 0.02;
   gl_FragColor = vec4(min(col, vec3(0.97)), 1.0);
